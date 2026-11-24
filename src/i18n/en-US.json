@@ -7,5 +7,6 @@
   "props.width": "Width as any CSS length.",
   "slots.default": "Children.",
   "examples.BasicDemo": "Basic app shell",
-  "examples.MenuLayoutDemo": "Sidebar menu layout"
+  "examples.MenuLayoutDemo": "Sidebar menu layout",
+  "examples.DirectionDemo": "Explicit direction"
 }

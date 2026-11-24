@@ -1,4 +1,5 @@
 {
   "examples.BasicDemo": "基础骨架",
-  "examples.MenuLayoutDemo": "侧栏菜单布局"
+  "examples.MenuLayoutDemo": "侧栏菜单布局",
+  "examples.DirectionDemo": "排列方向"
 }

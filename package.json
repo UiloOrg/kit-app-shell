@@ -18,6 +18,7 @@
   "uilo": {
     "examplesOrder": [
       "BasicDemo",
+      "DirectionDemo",
       "MenuLayoutDemo"
     ]
   },
