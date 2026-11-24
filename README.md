@@ -1,6 +1,8 @@
 # UAppShell 应用骨架
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-app-shell/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 页面级骨架布局：由页头、侧栏、主内容与页脚组合；含页头或页脚时自动纵向排列，其余情况横向排列。
 
@@ -60,6 +62,7 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 ## 示例
 
 - `BasicDemo.vue`：基础骨架
+- `DirectionDemo.vue`：排列方向
 - `MenuLayoutDemo.vue`：侧栏菜单布局
 
 ## API
@@ -127,10 +130,10 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 #### 属性
 
-| 属性         | 类型               | 默认值  | 说明         |
-| ------------ | ------------------ | ------- | ------------ |
-| `direction?` | `AppShellDirection | 'auto'` | `'auto'`     | 排列方向；默认为 `auto`，含页头或页脚时自动纵向排列。 |
-| `tag?`       | `string`           | `'div'` | 根元素标签。 |
+| 属性         | 类型                          | 默认值   | 说明                                                  |
+| ------------ | ----------------------------- | -------- | ----------------------------------------------------- |
+| `direction?` | `AppShellDirection \| 'auto'` | `'auto'` | 排列方向；默认为 `auto`，含页头或页脚时自动纵向排列。 |
+| `tag?`       | `string`                      | `'div'`  | 根元素标签。                                          |
 
 #### 插槽
 

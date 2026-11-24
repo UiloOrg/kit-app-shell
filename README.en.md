@@ -1,6 +1,8 @@
 # UAppShell App shell
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-app-shell/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Page-level skeleton composed of header, aside, main and footer; stacks vertically when a header or footer is present, otherwise lays out horizontally.
 
@@ -60,6 +62,7 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 ## Examples
 
 - `BasicDemo.en-US.vue`: Basic app shell
+- `DirectionDemo.en-US.vue`: Explicit direction
 - `MenuLayoutDemo.en-US.vue`: Sidebar menu layout
 
 ## API
@@ -127,10 +130,10 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 #### Props
 
-| Prop         | Type               | Default | Description       |
-| ------------ | ------------------ | ------- | ----------------- |
-| `direction?` | `AppShellDirection | 'auto'` | `'auto'`          | Layout direction; auto infers from children. |
-| `tag?`       | `string`           | `'div'` | Root element tag. |
+| Prop         | Type                          | Default  | Description                                  |
+| ------------ | ----------------------------- | -------- | -------------------------------------------- |
+| `direction?` | `AppShellDirection \| 'auto'` | `'auto'` | Layout direction; auto infers from children. |
+| `tag?`       | `string`                      | `'div'`  | Root element tag.                            |
 
 #### Slots
 
