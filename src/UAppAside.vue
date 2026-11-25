@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Slots, UAppAsideProps } from './app-shell.types';
+import type { Slots, UAppAsideProps } from './UAppShell.vue';
 
 withDefaults(defineProps<UAppAsideProps>(), {
   width: '300px',

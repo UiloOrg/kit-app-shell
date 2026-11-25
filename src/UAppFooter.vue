@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Slots, UAppFooterProps } from './app-shell.types';
+import type { Slots, UAppFooterProps } from './UAppShell.vue';
 
 withDefaults(defineProps<UAppFooterProps>(), {
   height: '60px',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Slots, UAppMainProps } from './app-shell.types';
+import type { Slots, UAppMainProps } from './UAppShell.vue';
 
 withDefaults(defineProps<UAppMainProps>(), {
   tag: 'main',

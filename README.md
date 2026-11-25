@@ -2,7 +2,7 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-app-shell/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
+> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
 Page-level skeleton composed of header, aside, main and footer; stacks vertically when a header or footer is present, otherwise lays out horizontally.
 
@@ -66,87 +66,3 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 - `MenuLayoutDemo.en-US.vue`: Sidebar menu layout
 
 ## API
-
-### UAppAside
-
-#### Props
-
-| Prop     | Type     | Default   | Description              |
-| -------- | -------- | --------- | ------------------------ |
-| `width?` | `string` | `'300px'` | Width as any CSS length. |
-| `tag?`   | `string` | `'aside'` | Root element tag.        |
-
-#### Slots
-
-| Slot      | Payload | Description |
-| --------- | ------- | ----------- |
-| `default` | —       | Children.   |
-
-### UAppFooter
-
-#### Props
-
-| Prop      | Type     | Default    | Description               |
-| --------- | -------- | ---------- | ------------------------- |
-| `height?` | `string` | `'60px'`   | Height as any CSS length. |
-| `tag?`    | `string` | `'footer'` | Root element tag.         |
-
-#### Slots
-
-| Slot      | Payload | Description |
-| --------- | ------- | ----------- |
-| `default` | —       | Children.   |
-
-### UAppHeader
-
-#### Props
-
-| Prop      | Type     | Default    | Description               |
-| --------- | -------- | ---------- | ------------------------- |
-| `height?` | `string` | `'60px'`   | Height as any CSS length. |
-| `tag?`    | `string` | `'header'` | Root element tag.         |
-
-#### Slots
-
-| Slot      | Payload | Description |
-| --------- | ------- | ----------- |
-| `default` | —       | Children.   |
-
-### UAppMain
-
-#### Props
-
-| Prop   | Type     | Default  | Description       |
-| ------ | -------- | -------- | ----------------- |
-| `tag?` | `string` | `'main'` | Root element tag. |
-
-#### Slots
-
-| Slot      | Payload | Description |
-| --------- | ------- | ----------- |
-| `default` | —       | Children.   |
-
-### UAppShell
-
-#### Props
-
-| Prop         | Type                          | Default  | Description                                  |
-| ------------ | ----------------------------- | -------- | -------------------------------------------- |
-| `direction?` | `AppShellDirection \| 'auto'` | `'auto'` | Layout direction; auto infers from children. |
-| `tag?`       | `string`                      | `'div'`  | Root element tag.                            |
-
-#### Slots
-
-| Slot      | Payload | Description |
-| --------- | ------- | ----------- |
-| `default` | —       | Children.   |
-
-### Type definitions
-
-#### `AppShellDirection`
-
-骨架排列方向。
-
-```ts
-'horizontal' | 'vertical';
-```

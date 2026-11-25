@@ -11,4 +11,4 @@ export type {
   UAppHeaderProps,
   UAppMainProps,
   UAppShellProps,
-} from './app-shell.types';
+} from './UAppShell.vue';

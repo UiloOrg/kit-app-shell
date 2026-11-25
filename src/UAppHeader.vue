@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Slots, UAppHeaderProps } from './app-shell.types';
+import type { Slots, UAppHeaderProps } from './UAppShell.vue';
 
 withDefaults(defineProps<UAppHeaderProps>(), {
   height: '60px',
