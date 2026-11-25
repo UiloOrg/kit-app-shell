@@ -67,75 +67,14 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 ## API
 
-### UAppAside
-
-#### Props
-
-| Prop     | Type     | Default   | Description              |
-| -------- | -------- | --------- | ------------------------ |
-| `width?` | `string` | `'300px'` | Width as any CSS length. |
-| `tag?`   | `string` | `'aside'` | Root element tag.        |
-
-#### Slots
-
-| Slot      | Payload | Description |
-| --------- | ------- | ----------- |
-| `default` | —       | Children.   |
-
-### UAppFooter
-
-#### Props
-
-| Prop      | Type     | Default    | Description               |
-| --------- | -------- | ---------- | ------------------------- |
-| `height?` | `string` | `'60px'`   | Height as any CSS length. |
-| `tag?`    | `string` | `'footer'` | Root element tag.         |
-
-#### Slots
-
-| Slot      | Payload | Description |
-| --------- | ------- | ----------- |
-| `default` | —       | Children.   |
-
-### UAppHeader
-
-#### Props
-
-| Prop      | Type     | Default    | Description               |
-| --------- | -------- | ---------- | ------------------------- |
-| `height?` | `string` | `'60px'`   | Height as any CSS length. |
-| `tag?`    | `string` | `'header'` | Root element tag.         |
-
-#### Slots
-
-| Slot      | Payload | Description |
-| --------- | ------- | ----------- |
-| `default` | —       | Children.   |
-
-### UAppMain
-
-#### Props
-
-| Prop   | Type     | Default  | Description       |
-| ------ | -------- | -------- | ----------------- |
-| `tag?` | `string` | `'main'` | Root element tag. |
-
-#### Slots
-
-| Slot      | Payload | Description |
-| --------- | ------- | ----------- |
-| `default` | —       | Children.   |
-
-### UAppShell
-
-#### Props
+### Props
 
 | Prop         | Type                          | Default  | Description                                  |
 | ------------ | ----------------------------- | -------- | -------------------------------------------- |
 | `direction?` | `AppShellDirection \| 'auto'` | `'auto'` | Layout direction; auto infers from children. |
 | `tag?`       | `string`                      | `'div'`  | Root element tag.                            |
 
-#### Slots
+### Slots
 
 | Slot      | Payload | Description |
 | --------- | ------- | ----------- |

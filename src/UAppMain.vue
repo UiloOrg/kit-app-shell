@@ -1,5 +1,16 @@
+<script lang="ts">
+/** 主内容区属性。 */
+export interface UAppMainProps {
+  /**
+   * 根元素标签。
+   * @default 'main'
+   */
+  tag?: string;
+}
+</script>
+
 <script setup lang="ts">
-import type { Slots, UAppMainProps } from './UAppShell.vue';
+import type { Slots } from './UAppShell.vue';
 
 withDefaults(defineProps<UAppMainProps>(), {
   tag: 'main',

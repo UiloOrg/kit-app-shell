@@ -1,5 +1,21 @@
+<script lang="ts">
+/** 页头属性。 */
+export interface UAppHeaderProps {
+  /**
+   * 高度，任意 CSS 长度。
+   * @default '60px'
+   */
+  height?: string;
+  /**
+   * 根元素标签。
+   * @default 'header'
+   */
+  tag?: string;
+}
+</script>
+
 <script setup lang="ts">
-import type { Slots, UAppHeaderProps } from './UAppShell.vue';
+import type { Slots } from './UAppShell.vue';
 
 withDefaults(defineProps<UAppHeaderProps>(), {
   height: '60px',

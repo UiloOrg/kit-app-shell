@@ -1,5 +1,21 @@
+<script lang="ts">
+/** 页脚属性。 */
+export interface UAppFooterProps {
+  /**
+   * 高度，任意 CSS 长度。
+   * @default '60px'
+   */
+  height?: string;
+  /**
+   * 根元素标签。
+   * @default 'footer'
+   */
+  tag?: string;
+}
+</script>
+
 <script setup lang="ts">
-import type { Slots, UAppFooterProps } from './UAppShell.vue';
+import type { Slots } from './UAppShell.vue';
 
 withDefaults(defineProps<UAppFooterProps>(), {
   height: '60px',
