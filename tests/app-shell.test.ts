@@ -4,6 +4,31 @@ import { h } from 'vue';
 
 import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '../src';
 
+describe('UAppAside', () => {
+  it('折叠使用 collapsedWidth 并派发 update:collapsed', async () => {
+    const wrapper = mount(UAppAside, {
+      props: { collapsible: true, toggleLabel: '收起侧栏', width: '280px' },
+      slots: { default: () => '内容' },
+    });
+    expect(wrapper.attributes('style')).toContain('280px');
+    await wrapper.find('button').trigger('click');
+    expect(wrapper.emitted('update:collapsed')).toEqual([[true]]);
+  });
+
+  it('折叠时优先显示 icon，其次显示文本 icon', () => {
+    const withIcon = mount(UAppAside, {
+      props: { collapsed: true, collapsedWidth: '72px' },
+      slots: { default: () => '内容', icon: () => '★' },
+    });
+    expect(withIcon.attributes('style')).toContain('72px');
+    expect(withIcon.text()).toContain('★');
+    expect(withIcon.text()).not.toContain('内容');
+
+    const withGlyph = mount(UAppAside, { props: { collapsed: true, collapsedLabel: '侧' } });
+    expect(withGlyph.find('.u-app-aside__glyph').text()).toBe('侧');
+  });
+});
+
 describe('UAppShell', () => {
   it('含页头时自动纵向排列', () => {
     const wrapper = mount(UAppShell, {

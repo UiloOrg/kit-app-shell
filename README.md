@@ -67,14 +67,90 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 ## API
 
-### Props
+### UAppAside
+
+#### Props
+
+| Prop              | Type      | Default   | Description              |
+| ----------------- | --------- | --------- | ------------------------ |
+| `width?`          | `string`  | `'300px'` | Width as any CSS length. |
+| `collapsedWidth?` | `string`  | `'64px'`  | —                        |
+| `collapsed?`      | `boolean` | `false`   | —                        |
+| `collapsible?`    | `boolean` | `false`   | —                        |
+| `toggleLabel?`    | `string`  | `—`       | —                        |
+| `collapsedLabel?` | `string`  | `—`       | —                        |
+| `label?`          | `string`  | `—`       | —                        |
+| `tag?`            | `string`  | `'aside'` | Root element tag.        |
+
+#### Events
+
+| Event              | Payload                | Description |
+| ------------------ | ---------------------- | ----------- |
+| `update:collapsed` | `[collapsed: boolean]` | —           |
+
+#### Slots
+
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Children.   |
+| `header`  | —       | —           |
+| `footer`  | —       | —           |
+| `icon`    | —       | —           |
+
+### UAppFooter
+
+#### Props
+
+| Prop      | Type     | Default    | Description               |
+| --------- | -------- | ---------- | ------------------------- |
+| `height?` | `string` | `'60px'`   | Height as any CSS length. |
+| `tag?`    | `string` | `'footer'` | Root element tag.         |
+
+#### Slots
+
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Children.   |
+
+### UAppHeader
+
+#### Props
+
+| Prop      | Type     | Default    | Description               |
+| --------- | -------- | ---------- | ------------------------- |
+| `height?` | `string` | `'60px'`   | Height as any CSS length. |
+| `tag?`    | `string` | `'header'` | Root element tag.         |
+
+#### Slots
+
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Children.   |
+
+### UAppMain
+
+#### Props
+
+| Prop   | Type     | Default  | Description       |
+| ------ | -------- | -------- | ----------------- |
+| `tag?` | `string` | `'main'` | Root element tag. |
+
+#### Slots
+
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Children.   |
+
+### UAppShell
+
+#### Props
 
 | Prop         | Type                          | Default  | Description                                  |
 | ------------ | ----------------------------- | -------- | -------------------------------------------- |
 | `direction?` | `AppShellDirection \| 'auto'` | `'auto'` | Layout direction; auto infers from children. |
 | `tag?`       | `string`                      | `'div'`  | Root element tag.                            |
 
-### Slots
+#### Slots
 
 | Slot      | Payload | Description |
 | --------- | ------- | ----------- |

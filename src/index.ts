@@ -5,6 +5,6 @@ export { default as UAppMain } from './UAppMain.vue';
 export { default as UAppFooter } from './UAppFooter.vue';
 export type { AppShellDirection, Slots as AppShellSlots, UAppShellProps } from './UAppShell.vue';
 export type { UAppHeaderProps } from './UAppHeader.vue';
-export type { UAppAsideProps } from './UAppAside.vue';
+export type { UAppAsideEmits, UAppAsideProps, UAppAsideSlots } from './UAppAside.vue';
 export type { UAppMainProps } from './UAppMain.vue';
 export type { UAppFooterProps } from './UAppFooter.vue';
