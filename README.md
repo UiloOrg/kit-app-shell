@@ -1,22 +1,22 @@
-# UAppShell 应用骨架
+# UAppShell App shell
 
-简体中文 | [English](https://github.com/UiloOrg/kit-app-shell/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-app-shell/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-页面级骨架布局：由页头、侧栏、主内容与页脚组合；含页头或页脚时自动纵向排列，其余情况横向排列。
+Page-level skeleton composed of header, aside, main and footer; stacks vertically when a header or footer is present, otherwise lays out horizontally.
 
-- 分类：布局
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-app-shell](https://github.com/UiloOrg/kit-app-shell)
+- Category：Layout
+- Since：0.1.0
+- Repository：[UiloOrg/kit-app-shell](https://github.com/UiloOrg/kit-app-shell)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-app-shell
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -25,12 +25,12 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 <template>
   <UAppShell class="shell">
-    <UAppHeader class="shell__header">页头</UAppHeader>
+    <UAppHeader class="shell__header">Header</UAppHeader>
     <UAppShell>
-      <UAppAside class="shell__aside" width="160px">侧栏</UAppAside>
-      <UAppMain class="shell__main">主内容</UAppMain>
+      <UAppAside class="shell__aside" width="160px">Aside</UAppAside>
+      <UAppMain class="shell__main">Main</UAppMain>
     </UAppShell>
-    <UAppFooter class="shell__footer">页脚</UAppFooter>
+    <UAppFooter class="shell__footer">Footer</UAppFooter>
   </UAppShell>
 </template>
 
@@ -59,89 +59,89 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础骨架
-- `DirectionDemo.vue`：排列方向
-- `MenuLayoutDemo.vue`：侧栏菜单布局
+- `BasicDemo.en-US.vue`: Basic app shell
+- `DirectionDemo.en-US.vue`: Explicit direction
+- `MenuLayoutDemo.en-US.vue`: Sidebar menu layout
 
 ## API
 
 ### UAppAside
 
-#### 属性
+#### Props
 
-| 属性     | 类型     | 默认值    | 说明                  |
-| -------- | -------- | --------- | --------------------- |
-| `width?` | `string` | `'300px'` | 宽度，任意 CSS 长度。 |
-| `tag?`   | `string` | `'aside'` | 根元素标签。          |
+| Prop     | Type     | Default   | Description              |
+| -------- | -------- | --------- | ------------------------ |
+| `width?` | `string` | `'300px'` | Width as any CSS length. |
+| `tag?`   | `string` | `'aside'` | Root element tag.        |
 
-#### 插槽
+#### Slots
 
-| 插槽      | 参数 | 说明     |
-| --------- | ---- | -------- |
-| `default` | —    | 子元素。 |
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Children.   |
 
 ### UAppFooter
 
-#### 属性
+#### Props
 
-| 属性      | 类型     | 默认值     | 说明                  |
-| --------- | -------- | ---------- | --------------------- |
-| `height?` | `string` | `'60px'`   | 高度，任意 CSS 长度。 |
-| `tag?`    | `string` | `'footer'` | 根元素标签。          |
+| Prop      | Type     | Default    | Description               |
+| --------- | -------- | ---------- | ------------------------- |
+| `height?` | `string` | `'60px'`   | Height as any CSS length. |
+| `tag?`    | `string` | `'footer'` | Root element tag.         |
 
-#### 插槽
+#### Slots
 
-| 插槽      | 参数 | 说明     |
-| --------- | ---- | -------- |
-| `default` | —    | 子元素。 |
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Children.   |
 
 ### UAppHeader
 
-#### 属性
+#### Props
 
-| 属性      | 类型     | 默认值     | 说明                  |
-| --------- | -------- | ---------- | --------------------- |
-| `height?` | `string` | `'60px'`   | 高度，任意 CSS 长度。 |
-| `tag?`    | `string` | `'header'` | 根元素标签。          |
+| Prop      | Type     | Default    | Description               |
+| --------- | -------- | ---------- | ------------------------- |
+| `height?` | `string` | `'60px'`   | Height as any CSS length. |
+| `tag?`    | `string` | `'header'` | Root element tag.         |
 
-#### 插槽
+#### Slots
 
-| 插槽      | 参数 | 说明     |
-| --------- | ---- | -------- |
-| `default` | —    | 子元素。 |
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Children.   |
 
 ### UAppMain
 
-#### 属性
+#### Props
 
-| 属性   | 类型     | 默认值   | 说明         |
-| ------ | -------- | -------- | ------------ |
-| `tag?` | `string` | `'main'` | 根元素标签。 |
+| Prop   | Type     | Default  | Description       |
+| ------ | -------- | -------- | ----------------- |
+| `tag?` | `string` | `'main'` | Root element tag. |
 
-#### 插槽
+#### Slots
 
-| 插槽      | 参数 | 说明     |
-| --------- | ---- | -------- |
-| `default` | —    | 子元素。 |
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Children.   |
 
 ### UAppShell
 
-#### 属性
+#### Props
 
-| 属性         | 类型                          | 默认值   | 说明                                                  |
-| ------------ | ----------------------------- | -------- | ----------------------------------------------------- |
-| `direction?` | `AppShellDirection \| 'auto'` | `'auto'` | 排列方向；默认为 `auto`，含页头或页脚时自动纵向排列。 |
-| `tag?`       | `string`                      | `'div'`  | 根元素标签。                                          |
+| Prop         | Type                          | Default  | Description                                  |
+| ------------ | ----------------------------- | -------- | -------------------------------------------- |
+| `direction?` | `AppShellDirection \| 'auto'` | `'auto'` | Layout direction; auto infers from children. |
+| `tag?`       | `string`                      | `'div'`  | Root element tag.                            |
 
-#### 插槽
+#### Slots
 
-| 插槽      | 参数 | 说明     |
-| --------- | ---- | -------- |
-| `default` | —    | 子元素。 |
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Children.   |
 
-### 类型定义
+### Type definitions
 
 #### `AppShellDirection`
 
