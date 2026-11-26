@@ -71,8 +71,8 @@ export interface UAppAsideSlots {
 import { computed, useSlots } from 'vue';
 
 const props = withDefaults(defineProps<UAppAsideProps>(), {
-  width: '300px',
-  collapsedWidth: '64px',
+  width: 'var(--uilo-app-aside-width, 300px)',
+  collapsedWidth: 'var(--uilo-app-aside-collapsed-width, 64px)',
   collapsed: false,
   collapsible: false,
   toggleLabel: '',

@@ -18,7 +18,7 @@ export interface UAppFooterProps {
 import type { Slots } from './UAppShell.vue';
 
 withDefaults(defineProps<UAppFooterProps>(), {
-  height: '60px',
+  height: 'var(--uilo-app-footer-height, 60px)',
   tag: 'footer',
 });
 

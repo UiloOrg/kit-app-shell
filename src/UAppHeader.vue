@@ -18,7 +18,7 @@ export interface UAppHeaderProps {
 import type { Slots } from './UAppShell.vue';
 
 withDefaults(defineProps<UAppHeaderProps>(), {
-  height: '60px',
+  height: 'var(--uilo-app-header-height, 60px)',
   tag: 'header',
 });
 
