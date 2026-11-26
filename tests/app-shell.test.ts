@@ -27,6 +27,45 @@ describe('UAppAside', () => {
     const withGlyph = mount(UAppAside, { props: { collapsed: true, collapsedLabel: '侧' } });
     expect(withGlyph.find('.u-app-aside__glyph').text()).toBe('侧');
   });
+  it('折叠按钮位置可切换，none 不渲染按钮', () => {
+    const base = { collapsible: true, toggleLabel: '收起侧栏' };
+    const edge = mount(UAppAside, { props: base });
+    expect(edge.find('.u-app-aside').classes()).toContain('u-app-aside--toggle-edge');
+    expect(edge.find('.u-app-aside__toggle').exists()).toBe(true);
+
+    const header = mount(UAppAside, { props: { ...base, togglePlacement: 'header' } });
+    expect(header.find('.u-app-aside').classes()).toContain('u-app-aside--toggle-header');
+    expect(header.find('.u-app-aside__toggle').exists()).toBe(true);
+
+    const none = mount(UAppAside, { props: { ...base, togglePlacement: 'none' } });
+    expect(none.find('button').exists()).toBe(false);
+  });
+
+  it('header/footer 位置折叠后保留容器，避免内容跳动', () => {
+    for (const togglePlacement of ['header', 'footer'] as const) {
+      const wrapper = mount(UAppAside, {
+        props: {
+          collapsible: true,
+          toggleLabel: '收起侧栏',
+          togglePlacement,
+          collapsed: true,
+        },
+      });
+      expect(wrapper.find('.u-app-aside__header').exists()).toBe(togglePlacement === 'header');
+      expect(wrapper.find('.u-app-aside__footer').exists()).toBe(togglePlacement === 'footer');
+      expect(wrapper.find('.u-app-aside__toggle').exists()).toBe(true);
+    }
+  });
+
+  it('toggle 插槽自定义按钮内容，折叠后仍保留按钮', async () => {
+    const wrapper = mount(UAppAside, {
+      props: { collapsible: true, toggleLabel: '收起侧栏', togglePlacement: 'header' },
+      slots: { toggle: ({ collapsed }: { collapsed: boolean }) => (collapsed ? '展开' : '收起') },
+    });
+    expect(wrapper.find('.u-app-aside__toggle').text()).toBe('收起');
+    await wrapper.setProps({ collapsed: true });
+    expect(wrapper.find('.u-app-aside__toggle').text()).toBe('展开');
+  });
 });
 
 describe('UAppShell', () => {

@@ -63,7 +63,8 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 - `BasicDemo.vue`：基础骨架
 - `DirectionDemo.vue`：排列方向
-- `MenuLayoutDemo.vue`：侧栏菜单布局
+- `MenuLayoutDemo.vue`：可折叠侧栏与图标菜单
+- `TogglePlacementDemo.vue`：折叠按钮位置
 
 ## API
 
@@ -71,16 +72,17 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 #### 属性
 
-| 属性              | 类型      | 默认值    | 说明                                     |
-| ----------------- | --------- | --------- | ---------------------------------------- |
-| `width?`          | `string`  | `'300px'` | 展开宽度，任意 CSS 长度。                |
-| `collapsedWidth?` | `string`  | `'64px'`  | 折叠宽度。                               |
-| `collapsed?`      | `boolean` | `false`   | 是否折叠。                               |
-| `collapsible?`    | `boolean` | `false`   | 是否显示折叠按钮。                       |
-| `toggleLabel?`    | `string`  | `—`       | 折叠按钮的可访问名称；为空时不显示按钮。 |
-| `collapsedLabel?` | `string`  | `—`       | 折叠后显示的文本 icon（如首字或缩写）。  |
-| `label?`          | `string`  | `—`       | 侧栏的可访问名称。                       |
-| `tag?`            | `string`  | `'aside'` | 根元素标签。                             |
+| 属性               | 类型                      | 默认值    | 说明                                                                                                                                |
+| ------------------ | ------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `width?`           | `string`                  | `'300px'` | 展开宽度，任意 CSS 长度。                                                                                                           |
+| `collapsedWidth?`  | `string`                  | `'64px'`  | 折叠宽度。                                                                                                                          |
+| `collapsed?`       | `boolean`                 | `false`   | 是否折叠。                                                                                                                          |
+| `collapsible?`     | `boolean`                 | `false`   | 是否显示折叠按钮。                                                                                                                  |
+| `toggleLabel?`     | `string`                  | `—`       | 折叠按钮的可访问名称；为空时不显示按钮。                                                                                            |
+| `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`  | 折叠按钮位置：`edge` 贴侧栏右侧边缘，`header` 顶部区域，`footer` 底部区域，`none` 不自带按钮（由宿主用 `v-model:collapsed` 控制）。 |
+| `collapsedLabel?`  | `string`                  | `—`       | 折叠后显示的文本 icon（如首字或缩写）。                                                                                             |
+| `label?`           | `string`                  | `—`       | 侧栏的可访问名称。                                                                                                                  |
+| `tag?`             | `string`                  | `'aside'` | 根元素标签。                                                                                                                        |
 
 #### 事件
 
@@ -90,12 +92,13 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 #### 插槽
 
-| 插槽      | 参数 | 说明                                         |
-| --------- | ---- | -------------------------------------------- |
-| `default` | —    | 主内容。                                     |
-| `header`  | —    | 顶部内容。                                   |
-| `footer`  | —    | 底部内容。                                   |
-| `icon`    | —    | 折叠时展示的 icon；优先于 `collapsedLabel`。 |
+| 插槽      | 参数                 | 说明                                               |
+| --------- | -------------------- | -------------------------------------------------- |
+| `default` | —                    | 主内容。                                           |
+| `header`  | —                    | 顶部内容。                                         |
+| `footer`  | —                    | 底部内容。                                         |
+| `icon`    | —                    | 折叠时展示的 icon；优先于 `collapsedLabel`。       |
+| `toggle`  | `collapsed: boolean` | 自定义折叠按钮内容；按钮与 aria 属性仍由组件提供。 |
 
 ### UAppFooter
 
@@ -157,6 +160,14 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 | `default` | —    | 子元素。 |
 
 ### 类型定义
+
+#### `AppAsideTogglePlacement`
+
+折叠按钮位置。
+
+```ts
+'edge' | 'header' | 'footer' | 'none';
+```
 
 #### `AppShellDirection`
 

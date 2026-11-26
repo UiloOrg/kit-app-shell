@@ -63,7 +63,8 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 - `BasicDemo.en-US.vue`: Basic app shell
 - `DirectionDemo.en-US.vue`: Explicit direction
-- `MenuLayoutDemo.en-US.vue`: Sidebar menu layout
+- `MenuLayoutDemo.en-US.vue`: Collapsible sidebar with icon menu
+- `TogglePlacementDemo.en-US.vue`: Toggle placement
 
 ## API
 
@@ -71,16 +72,17 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 #### Props
 
-| Prop              | Type      | Default   | Description              |
-| ----------------- | --------- | --------- | ------------------------ |
-| `width?`          | `string`  | `'300px'` | Width as any CSS length. |
-| `collapsedWidth?` | `string`  | `'64px'`  | —                        |
-| `collapsed?`      | `boolean` | `false`   | —                        |
-| `collapsible?`    | `boolean` | `false`   | —                        |
-| `toggleLabel?`    | `string`  | `—`       | —                        |
-| `collapsedLabel?` | `string`  | `—`       | —                        |
-| `label?`          | `string`  | `—`       | —                        |
-| `tag?`            | `string`  | `'aside'` | Root element tag.        |
+| Prop               | Type                      | Default   | Description                                            |
+| ------------------ | ------------------------- | --------- | ------------------------------------------------------ |
+| `width?`           | `string`                  | `'300px'` | Width as any CSS length.                               |
+| `collapsedWidth?`  | `string`                  | `'64px'`  | —                                                      |
+| `collapsed?`       | `boolean`                 | `false`   | —                                                      |
+| `collapsible?`     | `boolean`                 | `false`   | —                                                      |
+| `toggleLabel?`     | `string`                  | `—`       | —                                                      |
+| `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`  | Toggle button placement: edge, header, footer or none. |
+| `collapsedLabel?`  | `string`                  | `—`       | —                                                      |
+| `label?`           | `string`                  | `—`       | —                                                      |
+| `tag?`             | `string`                  | `'aside'` | Root element tag.                                      |
 
 #### Events
 
@@ -90,12 +92,13 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 #### Slots
 
-| Slot      | Payload | Description |
-| --------- | ------- | ----------- |
-| `default` | —       | Children.   |
-| `header`  | —       | —           |
-| `footer`  | —       | —           |
-| `icon`    | —       | —           |
+| Slot      | Payload              | Description                                                              |
+| --------- | -------------------- | ------------------------------------------------------------------------ |
+| `default` | —                    | Children.                                                                |
+| `header`  | —                    | —                                                                        |
+| `footer`  | —                    | —                                                                        |
+| `icon`    | —                    | —                                                                        |
+| `toggle`  | `collapsed: boolean` | Custom toggle content; button and aria attributes stay in the component. |
 
 ### UAppFooter
 
@@ -157,6 +160,14 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 | `default` | —       | Children.   |
 
 ### Type definitions
+
+#### `AppAsideTogglePlacement`
+
+折叠按钮位置。
+
+```ts
+'edge' | 'header' | 'footer' | 'none';
+```
 
 #### `AppShellDirection`
 

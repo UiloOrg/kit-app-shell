@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
-import { UMenu } from '@uilo/kit-menu';
+import { UMenu, type MenuItem } from '@uilo/kit-menu';
 import { computed, ref } from 'vue';
 
-const items = [
-  { key: 'dashboard', label: '仪表盘' },
-  { key: 'orders', label: '订单' },
-  { key: 'settings', label: '设置' },
+import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+
+const items: MenuItem[] = [
+  { key: 'dashboard', label: '仪表盘', icon: 'grid' },
+  { key: 'orders', label: '订单', icon: 'list' },
+  { key: 'settings', label: '设置', icon: 'settings' },
 ];
 const active = ref('dashboard');
+const collapsed = ref(false);
 const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
 </script>
 
@@ -16,8 +18,17 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
   <UAppShell class="shell">
     <UAppHeader class="shell__header">控制台</UAppHeader>
     <UAppShell>
-      <UAppAside class="shell__aside" width="180px">
-        <UMenu v-model="active" :items="items" label="侧边导航" />
+      <UAppAside
+        v-model:collapsed="collapsed"
+        class="shell__aside"
+        width="180px"
+        collapsible
+        toggle-placement="edge"
+        label="侧栏"
+        toggle-label="折叠侧栏"
+      >
+        <template #header>Uilo</template>
+        <UMenu v-model="active" :items="items" :collapsed="collapsed" label="侧边导航" />
       </UAppAside>
       <UAppMain class="shell__main">当前页面：{{ current }}</UAppMain>
     </UAppShell>
@@ -27,10 +38,17 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 <style scoped>
 .shell {
-  height: 280px;
-  overflow: hidden;
+  height: 340px;
   border: 1px solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
+}
+
+.shell__header {
+  border-radius: var(--uilo-radius-lg) var(--uilo-radius-lg) 0 0;
+}
+
+.shell__footer {
+  border-radius: 0 0 var(--uilo-radius-lg) var(--uilo-radius-lg);
 }
 
 .shell__header,

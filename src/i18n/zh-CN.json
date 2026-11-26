@@ -2,6 +2,7 @@
   "meta.title": "应用骨架",
   "meta.description": "页面级骨架布局：由页头、侧栏、主内容与页脚组合；含页头或页脚时自动纵向排列，其余情况横向排列。",
   "examples.BasicDemo": "基础骨架",
-  "examples.MenuLayoutDemo": "侧栏菜单布局",
-  "examples.DirectionDemo": "排列方向"
+  "examples.MenuLayoutDemo": "可折叠侧栏与图标菜单",
+  "examples.DirectionDemo": "排列方向",
+  "examples.TogglePlacementDemo": "折叠按钮位置"
 }

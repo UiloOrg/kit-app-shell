@@ -19,10 +19,12 @@
     "examplesOrder": [
       "BasicDemo",
       "DirectionDemo",
-      "MenuLayoutDemo"
+      "MenuLayoutDemo",
+      "TogglePlacementDemo"
     ],
     "name": "UAppShell",
-    "since": "0.1.0"
+    "since": "0.1.0",
+    "flushExamples": true
   },
   "scripts": {
     "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist",

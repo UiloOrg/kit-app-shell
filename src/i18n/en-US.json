@@ -7,6 +7,9 @@
   "props.width": "Width as any CSS length.",
   "slots.default": "Children.",
   "examples.BasicDemo": "Basic app shell",
-  "examples.MenuLayoutDemo": "Sidebar menu layout",
-  "examples.DirectionDemo": "Explicit direction"
+  "examples.MenuLayoutDemo": "Collapsible sidebar with icon menu",
+  "examples.DirectionDemo": "Explicit direction",
+  "examples.TogglePlacementDemo": "Toggle placement",
+  "props.togglePlacement": "Toggle button placement: edge, header, footer or none.",
+  "slots.toggle": "Custom toggle content; button and aria attributes stay in the component."
 }

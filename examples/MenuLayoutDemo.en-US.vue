@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
-import { UMenu } from '@uilo/kit-menu';
+import { UMenu, type MenuItem } from '@uilo/kit-menu';
 import { computed, ref } from 'vue';
 
-const items = [
-  { key: 'dashboard', label: 'Dashboard' },
-  { key: 'orders', label: 'Orders' },
-  { key: 'settings', label: 'Settings' },
+import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+
+const items: MenuItem[] = [
+  { key: 'dashboard', label: 'Dashboard', icon: 'grid' },
+  { key: 'orders', label: 'Orders', icon: 'list' },
+  { key: 'settings', label: 'Settings', icon: 'settings' },
 ];
 const active = ref('dashboard');
+const collapsed = ref(false);
 const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
 </script>
 
@@ -16,8 +18,17 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
   <UAppShell class="shell">
     <UAppHeader class="shell__header">Console</UAppHeader>
     <UAppShell>
-      <UAppAside class="shell__aside" width="180px">
-        <UMenu v-model="active" :items="items" label="Sidebar navigation" />
+      <UAppAside
+        v-model:collapsed="collapsed"
+        class="shell__aside"
+        width="180px"
+        collapsible
+        toggle-placement="edge"
+        label="Sidebar"
+        toggle-label="Collapse sidebar"
+      >
+        <template #header>Uilo</template>
+        <UMenu v-model="active" :items="items" :collapsed="collapsed" label="Sidebar navigation" />
       </UAppAside>
       <UAppMain class="shell__main">Current page: {{ current }}</UAppMain>
     </UAppShell>
@@ -27,10 +38,17 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 <style scoped>
 .shell {
-  height: 280px;
-  overflow: hidden;
+  height: 340px;
   border: 1px solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
+}
+
+.shell__header {
+  border-radius: var(--uilo-radius-lg) var(--uilo-radius-lg) 0 0;
+}
+
+.shell__footer {
+  border-radius: 0 0 var(--uilo-radius-lg) var(--uilo-radius-lg);
 }
 
 .shell__header,

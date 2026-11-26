@@ -1,4 +1,7 @@
 <script lang="ts">
+/** 折叠按钮位置。 */
+export type AppAsideTogglePlacement = 'edge' | 'header' | 'footer' | 'none';
+
 /** 侧栏属性。 */
 export interface UAppAsideProps {
   /**
@@ -25,6 +28,11 @@ export interface UAppAsideProps {
    * 折叠按钮的可访问名称；为空时不显示按钮。
    */
   toggleLabel?: string;
+  /**
+   * 折叠按钮位置：`edge` 贴侧栏右侧边缘，`header` 顶部区域，`footer` 底部区域，`none` 不自带按钮（由宿主用 `v-model:collapsed` 控制）。
+   * @default 'edge'
+   */
+  togglePlacement?: AppAsideTogglePlacement;
   /**
    * 折叠后显示的文本 icon（如首字或缩写）。
    */
@@ -54,11 +62,13 @@ export interface UAppAsideSlots {
   footer: () => unknown;
   /** 折叠时展示的 icon；优先于 `collapsedLabel`。 */
   icon: () => unknown;
+  /** 自定义折叠按钮内容；按钮与 aria 属性仍由组件提供。 */
+  toggle: (props: { collapsed: boolean }) => unknown;
 }
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, useSlots } from 'vue';
 
 const props = withDefaults(defineProps<UAppAsideProps>(), {
   width: '300px',
@@ -66,16 +76,30 @@ const props = withDefaults(defineProps<UAppAsideProps>(), {
   collapsed: false,
   collapsible: false,
   toggleLabel: '',
+  togglePlacement: 'edge',
   collapsedLabel: '',
   label: '',
   tag: 'aside',
 });
 const emit = defineEmits<UAppAsideEmits>();
 defineSlots<UAppAsideSlots>();
+const slots = useSlots();
 
 defineOptions({ name: 'UAppAside' });
 
 const style = computed(() => ({ width: props.collapsed ? props.collapsedWidth : props.width }));
+
+const showHeader = computed(
+  () =>
+    Boolean(slots.header) ||
+    (props.collapsible && Boolean(props.toggleLabel) && props.togglePlacement === 'header'),
+);
+
+const showFooter = computed(
+  () =>
+    Boolean(slots.footer) ||
+    (props.collapsible && Boolean(props.toggleLabel) && props.togglePlacement === 'footer'),
+);
 
 const toggle = (): void => emit('update:collapsed', !props.collapsed);
 </script>
@@ -84,12 +108,12 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
   <component
     :is="tag"
     class="u-app-aside"
-    :class="{ 'is-collapsed': collapsed }"
+    :class="[`u-app-aside--toggle-${togglePlacement}`, { 'is-collapsed': collapsed }]"
     :style="style"
     v-bind="label ? { 'aria-label': label } : {}"
   >
-    <div v-if="!collapsed && $slots.header" class="u-app-aside__header">
-      <slot name="header" />
+    <div v-if="showHeader" class="u-app-aside__header">
+      <div v-show="!collapsed" class="u-app-aside__slot"><slot name="header" /></div>
     </div>
     <div v-if="collapsed && ($slots.icon || collapsedLabel)" class="u-app-aside__glyph">
       <slot v-if="$slots.icon" name="icon" />
@@ -98,18 +122,20 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
     <div v-if="!collapsed || (!$slots.icon && !collapsedLabel)" class="u-app-aside__content">
       <slot />
     </div>
-    <div v-if="!collapsed && $slots.footer" class="u-app-aside__footer">
-      <slot name="footer" />
+    <div v-if="showFooter" class="u-app-aside__footer">
+      <div v-show="!collapsed" class="u-app-aside__slot"><slot name="footer" /></div>
     </div>
     <button
-      v-if="collapsible && toggleLabel"
+      v-if="collapsible && toggleLabel && togglePlacement !== 'none'"
       type="button"
       class="u-app-aside__toggle"
       :aria-label="toggleLabel"
       :aria-expanded="!collapsed"
       @click="toggle"
     >
-      <span aria-hidden="true">{{ collapsed ? '›' : '‹' }}</span>
+      <slot name="toggle" :collapsed="collapsed">
+        <span aria-hidden="true">{{ collapsed ? '›' : '‹' }}</span>
+      </slot>
     </button>
   </component>
 </template>
@@ -128,7 +154,30 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
 
 .u-app-aside__header,
 .u-app-aside__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-2);
+  box-sizing: border-box;
+  height: calc(var(--uilo-space-6) + var(--uilo-space-3) * 2);
   padding: var(--uilo-space-3);
+  overflow: hidden;
+  line-height: var(--uilo-line-height-tight);
+  transition:
+    height var(--uilo-duration-fast) var(--uilo-ease-out),
+    padding var(--uilo-duration-fast) var(--uilo-ease-out),
+    opacity var(--uilo-duration-fast) var(--uilo-ease-out);
+}
+
+.u-app-aside__slot {
+  min-width: 0;
+}
+
+:where(.u-app-aside.is-collapsed:not(.u-app-aside--toggle-header)) .u-app-aside__header,
+:where(.u-app-aside.is-collapsed:not(.u-app-aside--toggle-footer)) .u-app-aside__footer {
+  height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
 }
 
 .u-app-aside__content {
@@ -148,8 +197,6 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
 
 .u-app-aside__toggle {
   position: absolute;
-  top: var(--uilo-space-6);
-  right: calc(var(--uilo-space-2) * -1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -161,6 +208,41 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
   color: var(--uilo-color-text-secondary);
   cursor: pointer;
   line-height: var(--uilo-line-height-none);
+}
+
+.u-app-aside--toggle-edge .u-app-aside__toggle {
+  top: var(--uilo-space-6);
+  right: calc(var(--uilo-space-6) / -2);
+}
+
+.u-app-aside--toggle-header .u-app-aside__toggle {
+  top: var(--uilo-space-3);
+  right: var(--uilo-space-3);
+}
+
+.u-app-aside--toggle-footer .u-app-aside__toggle {
+  right: var(--uilo-space-3);
+  bottom: var(--uilo-space-3);
+}
+
+.u-app-aside--toggle-header .u-app-aside__header,
+.u-app-aside--toggle-footer .u-app-aside__footer {
+  padding-right: calc(var(--uilo-space-6) + var(--uilo-space-4));
+}
+
+/* 折叠为图标条后，顶部/底部按钮留在侧栏内并居中，避免被父级 overflow 裁切或遮挡图标 */
+.is-collapsed.u-app-aside--toggle-header .u-app-aside__toggle {
+  top: var(--uilo-space-3);
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.is-collapsed.u-app-aside--toggle-footer .u-app-aside__toggle {
+  right: auto;
+  bottom: var(--uilo-space-3);
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .u-app-aside__toggle:focus-visible {

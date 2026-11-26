@@ -64,6 +64,7 @@ const vertical = computed(() => {
   flex-basis: auto;
   box-sizing: border-box;
   min-width: 0;
+  min-height: 0;
 }
 
 .u-app-shell--vertical {

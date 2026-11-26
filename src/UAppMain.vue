@@ -33,6 +33,8 @@ defineSlots<Slots>();
   flex: 1;
   flex-basis: auto;
   box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
   padding: var(--uilo-space-6);
   overflow: auto;
 }

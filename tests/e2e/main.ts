@@ -1,5 +1,8 @@
 import { createApp } from 'vue';
 
-import Demo from '../../examples/BasicDemo.vue';
+import BasicDemo from '../../examples/BasicDemo.vue';
+import MenuLayoutDemo from '../../examples/MenuLayoutDemo.vue';
 
-createApp(Demo).mount('#app');
+const demo = new URLSearchParams(location.search).get('demo');
+
+createApp(demo === 'menu-layout' ? MenuLayoutDemo : BasicDemo).mount('#app');
