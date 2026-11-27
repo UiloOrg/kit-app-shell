@@ -1,5 +1,8 @@
 <script lang="ts">
-/** 折叠按钮位置。 */
+/**
+ * 折叠按钮位置。
+ * @en Toggle button placement.
+ */
 export type AppAsideTogglePlacement = 'edge' | 'header' | 'footer' | 'none';
 
 /** 侧栏属性。 */

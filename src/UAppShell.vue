@@ -1,5 +1,8 @@
 <script lang="ts">
-/** 骨架排列方向。 */
+/**
+ * 骨架排列方向。
+ * @en Skeleton layout direction.
+ */
 export type AppShellDirection = 'horizontal' | 'vertical';
 
 /** 应用骨架属性。 */

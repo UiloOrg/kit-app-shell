@@ -9,6 +9,7 @@
 - 分类：布局
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-app-shell](https://github.com/UiloOrg/kit-app-shell)
+- 文档：[uilo.dev/zh-CN/components/app-shell](https://uilo.dev/zh-CN/components/app-shell)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-app-shell
 ```
 
 ## 使用
+
+```ts
+import { UAppShell } from '@uilo/kit-app-shell';
+```
+
+## 示例
+
+### 基础骨架
 
 ```vue
 <script setup lang="ts">
@@ -59,12 +68,271 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 </style>
 ```
 
-## 示例
+### 排列方向
 
-- `BasicDemo.vue`：基础骨架
-- `DirectionDemo.vue`：排列方向
-- `MenuLayoutDemo.vue`：可折叠侧栏与图标菜单
-- `TogglePlacementDemo.vue`：折叠按钮位置
+```vue
+<script setup lang="ts">
+import { UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+</script>
+
+<template>
+  <div class="direction-demo">
+    <div class="direction-demo__item">
+      <span class="direction-demo__label">强制横向</span>
+      <UAppShell direction="horizontal" class="direction-demo__shell">
+        <UAppHeader class="direction-demo__header" height="100%">页头</UAppHeader>
+        <UAppMain class="direction-demo__main">主内容</UAppMain>
+      </UAppShell>
+    </div>
+    <div class="direction-demo__item">
+      <span class="direction-demo__label">强制纵向</span>
+      <UAppShell direction="vertical" class="direction-demo__shell">
+        <UAppHeader class="direction-demo__header">页头</UAppHeader>
+        <UAppMain class="direction-demo__main">主内容</UAppMain>
+      </UAppShell>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.direction-demo {
+  display: flex;
+  gap: var(--uilo-space-4);
+}
+
+.direction-demo__item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--uilo-space-2);
+}
+
+.direction-demo__label {
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.direction-demo__shell {
+  height: 180px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.direction-demo__header {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.direction-demo__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
+
+### 可折叠侧栏与图标菜单
+
+```vue
+<script setup lang="ts">
+import { UMenu, type MenuItem } from '@uilo/kit-menu';
+import { computed, ref } from 'vue';
+
+import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+
+const items: MenuItem[] = [
+  { key: 'dashboard', label: '仪表盘', icon: 'grid' },
+  { key: 'orders', label: '订单', icon: 'list' },
+  { key: 'settings', label: '设置', icon: 'settings' },
+];
+const active = ref('dashboard');
+const collapsed = ref(false);
+const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
+</script>
+
+<template>
+  <UAppShell class="shell">
+    <UAppHeader class="shell__header">控制台</UAppHeader>
+    <UAppShell>
+      <UAppAside
+        v-model:collapsed="collapsed"
+        class="shell__aside"
+        width="180px"
+        collapsible
+        toggle-placement="edge"
+        label="侧栏"
+        toggle-label="折叠侧栏"
+      >
+        <template #header>Uilo</template>
+        <UMenu v-model="active" :items="items" :collapsed="collapsed" label="侧边导航" />
+      </UAppAside>
+      <UAppMain class="shell__main">当前页面：{{ current }}</UAppMain>
+    </UAppShell>
+    <UAppFooter class="shell__footer">Uilo</UAppFooter>
+  </UAppShell>
+</template>
+
+<style scoped>
+.shell {
+  height: 340px;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.shell__header {
+  border-radius: var(--uilo-radius-lg) var(--uilo-radius-lg) 0 0;
+}
+
+.shell__footer {
+  border-radius: 0 0 var(--uilo-radius-lg) var(--uilo-radius-lg);
+}
+
+.shell__header,
+.shell__footer {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.shell__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.shell__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
+
+### 折叠按钮位置
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UAppAside } from '@uilo/kit-app-shell';
+
+const edge = ref(false);
+const header = ref(false);
+const footer = ref(true);
+const manual = ref(false);
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">edge：贴边按钮</h3>
+      <UAppAside
+        v-model:collapsed="edge"
+        class="placements__aside"
+        width="160px"
+        collapsible
+        tag="nav"
+        label="贴边按钮侧栏"
+        toggle-label="折叠侧栏"
+        toggle-placement="edge"
+      >
+        侧栏内容
+      </UAppAside>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">header：顶部按钮</h3>
+      <UAppAside
+        v-model:collapsed="header"
+        class="placements__aside"
+        width="160px"
+        collapsible
+        collapsed-width="56px"
+        collapsed-label="侧"
+        label="顶部按钮侧栏"
+        toggle-label="折叠侧栏"
+        toggle-placement="header"
+      >
+        <template #header>Uilo</template>
+        <template #toggle="{ collapsed }">{{ collapsed ? '»' : '«' }}</template>
+        侧栏内容
+      </UAppAside>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">footer：底部按钮</h3>
+      <UAppAside
+        v-model:collapsed="footer"
+        class="placements__aside"
+        width="160px"
+        collapsible
+        label="底部按钮侧栏"
+        toggle-label="折叠侧栏"
+        toggle-placement="footer"
+      >
+        <template #icon>★</template>
+        侧栏内容
+        <template #footer>状态</template>
+      </UAppAside>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">none：宿主控制</h3>
+      <button type="button" class="placements__control" @click="manual = !manual">
+        {{ manual ? '展开侧栏' : '折叠侧栏' }}
+      </button>
+      <UAppAside
+        v-model:collapsed="manual"
+        class="placements__aside"
+        width="160px"
+        label="宿主控制侧栏"
+        toggle-placement="none"
+      >
+        侧栏内容
+      </UAppAside>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  flex: 1 1 45%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.placements__aside {
+  height: 140px;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-md);
+  color: var(--uilo-color-text-secondary);
+}
+
+.placements__control {
+  justify-self: start;
+  padding: var(--uilo-space-1) var(--uilo-space-3);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-text-secondary);
+  cursor: pointer;
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
 
 ## API
 

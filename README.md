@@ -9,6 +9,7 @@ Page-level skeleton composed of header, aside, main and footer; stacks verticall
 - Category：Layout
 - Since：0.1.0
 - Repository：[UiloOrg/kit-app-shell](https://github.com/UiloOrg/kit-app-shell)
+- Documentation：[uilo.dev/components/app-shell](https://uilo.dev/components/app-shell)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-app-shell
 ```
 
 ## Usage
+
+```ts
+import { UAppShell } from '@uilo/kit-app-shell';
+```
+
+## Examples
+
+### Basic app shell
 
 ```vue
 <script setup lang="ts">
@@ -59,12 +68,271 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 </style>
 ```
 
-## Examples
+### Explicit direction
 
-- `BasicDemo.en-US.vue`: Basic app shell
-- `DirectionDemo.en-US.vue`: Explicit direction
-- `MenuLayoutDemo.en-US.vue`: Collapsible sidebar with icon menu
-- `TogglePlacementDemo.en-US.vue`: Toggle placement
+```vue
+<script setup lang="ts">
+import { UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+</script>
+
+<template>
+  <div class="direction-demo">
+    <div class="direction-demo__item">
+      <span class="direction-demo__label">Force horizontal</span>
+      <UAppShell direction="horizontal" class="direction-demo__shell">
+        <UAppHeader class="direction-demo__header" height="100%">Header</UAppHeader>
+        <UAppMain class="direction-demo__main">Main</UAppMain>
+      </UAppShell>
+    </div>
+    <div class="direction-demo__item">
+      <span class="direction-demo__label">Force vertical</span>
+      <UAppShell direction="vertical" class="direction-demo__shell">
+        <UAppHeader class="direction-demo__header">Header</UAppHeader>
+        <UAppMain class="direction-demo__main">Main</UAppMain>
+      </UAppShell>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.direction-demo {
+  display: flex;
+  gap: var(--uilo-space-4);
+}
+
+.direction-demo__item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--uilo-space-2);
+}
+
+.direction-demo__label {
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.direction-demo__shell {
+  height: 180px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.direction-demo__header {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.direction-demo__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
+
+### Collapsible sidebar with icon menu
+
+```vue
+<script setup lang="ts">
+import { UMenu, type MenuItem } from '@uilo/kit-menu';
+import { computed, ref } from 'vue';
+
+import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+
+const items: MenuItem[] = [
+  { key: 'dashboard', label: 'Dashboard', icon: 'grid' },
+  { key: 'orders', label: 'Orders', icon: 'list' },
+  { key: 'settings', label: 'Settings', icon: 'settings' },
+];
+const active = ref('dashboard');
+const collapsed = ref(false);
+const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
+</script>
+
+<template>
+  <UAppShell class="shell">
+    <UAppHeader class="shell__header">Console</UAppHeader>
+    <UAppShell>
+      <UAppAside
+        v-model:collapsed="collapsed"
+        class="shell__aside"
+        width="180px"
+        collapsible
+        toggle-placement="edge"
+        label="Sidebar"
+        toggle-label="Collapse sidebar"
+      >
+        <template #header>Uilo</template>
+        <UMenu v-model="active" :items="items" :collapsed="collapsed" label="Sidebar navigation" />
+      </UAppAside>
+      <UAppMain class="shell__main">Current page: {{ current }}</UAppMain>
+    </UAppShell>
+    <UAppFooter class="shell__footer">Uilo</UAppFooter>
+  </UAppShell>
+</template>
+
+<style scoped>
+.shell {
+  height: 340px;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.shell__header {
+  border-radius: var(--uilo-radius-lg) var(--uilo-radius-lg) 0 0;
+}
+
+.shell__footer {
+  border-radius: 0 0 var(--uilo-radius-lg) var(--uilo-radius-lg);
+}
+
+.shell__header,
+.shell__footer {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.shell__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.shell__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
+
+### Toggle placement
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UAppAside } from '@uilo/kit-app-shell';
+
+const edge = ref(false);
+const header = ref(false);
+const footer = ref(true);
+const manual = ref(false);
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Edge toggle</h3>
+      <UAppAside
+        v-model:collapsed="edge"
+        class="placements__aside"
+        width="160px"
+        collapsible
+        tag="nav"
+        label="Edge toggle aside"
+        toggle-label="Collapse aside"
+        toggle-placement="edge"
+      >
+        Aside content
+      </UAppAside>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Header toggle</h3>
+      <UAppAside
+        v-model:collapsed="header"
+        class="placements__aside"
+        width="160px"
+        collapsible
+        collapsed-width="56px"
+        collapsed-label="S"
+        label="Header toggle aside"
+        toggle-label="Collapse aside"
+        toggle-placement="header"
+      >
+        <template #header>Uilo</template>
+        <template #toggle="{ collapsed }">{{ collapsed ? '»' : '«' }}</template>
+        Aside content
+      </UAppAside>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Footer toggle</h3>
+      <UAppAside
+        v-model:collapsed="footer"
+        class="placements__aside"
+        width="160px"
+        collapsible
+        label="Footer toggle aside"
+        toggle-label="Collapse aside"
+        toggle-placement="footer"
+      >
+        <template #icon>★</template>
+        Aside content
+        <template #footer>Status</template>
+      </UAppAside>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">No built-in toggle</h3>
+      <button type="button" class="placements__control" @click="manual = !manual">
+        {{ manual ? 'Expand aside' : 'Collapse aside' }}
+      </button>
+      <UAppAside
+        v-model:collapsed="manual"
+        class="placements__aside"
+        width="160px"
+        label="Host-controlled aside"
+        toggle-placement="none"
+      >
+        Aside content
+      </UAppAside>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  flex: 1 1 45%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.placements__aside {
+  height: 140px;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-md);
+  color: var(--uilo-color-text-secondary);
+}
+
+.placements__control {
+  justify-self: start;
+  padding: var(--uilo-space-1) var(--uilo-space-3);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-text-secondary);
+  cursor: pointer;
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
 
 ## API
 
@@ -163,7 +431,7 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 #### `AppAsideTogglePlacement`
 
-折叠按钮位置。
+Toggle button placement.
 
 ```ts
 'edge' | 'header' | 'footer' | 'none';
@@ -171,7 +439,7 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 #### `AppShellDirection`
 
-骨架排列方向。
+Skeleton layout direction.
 
 ```ts
 'horizontal' | 'vertical';
