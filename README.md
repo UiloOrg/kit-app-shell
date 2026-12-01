@@ -343,13 +343,13 @@ const manual = ref(false);
 | Prop               | Type                      | Default   | Description                                            |
 | ------------------ | ------------------------- | --------- | ------------------------------------------------------ |
 | `width?`           | `string`                  | `'300px'` | Width as any CSS length.                               |
-| `collapsedWidth?`  | `string`                  | `'64px'`  | —                                                      |
-| `collapsed?`       | `boolean`                 | `false`   | —                                                      |
-| `collapsible?`     | `boolean`                 | `false`   | —                                                      |
-| `toggleLabel?`     | `string`                  | `—`       | —                                                      |
+| `collapsedWidth?`  | `string`                  | `'64px'`  | Width when collapsed.                                  |
+| `collapsed?`       | `boolean`                 | `false`   | Whether the aside is collapsed.                        |
+| `collapsible?`     | `boolean`                 | `false`   | Whether the aside can collapse.                        |
+| `toggleLabel?`     | `string`                  | `—`       | Accessible name for the toggle button.                 |
 | `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`  | Toggle button placement: edge, header, footer or none. |
-| `collapsedLabel?`  | `string`                  | `—`       | —                                                      |
-| `label?`           | `string`                  | `—`       | —                                                      |
+| `collapsedLabel?`  | `string`                  | `—`       | Text glyph shown when collapsed.                       |
+| `label?`           | `string`                  | `—`       | Accessible name for the aside.                         |
 | `tag?`             | `string`                  | `'aside'` | Root element tag.                                      |
 
 #### Events
@@ -416,10 +416,11 @@ const manual = ref(false);
 
 #### Props
 
-| Prop         | Type                          | Default  | Description                                  |
-| ------------ | ----------------------------- | -------- | -------------------------------------------- |
-| `direction?` | `AppShellDirection \| 'auto'` | `'auto'` | Layout direction; auto infers from children. |
-| `tag?`       | `string`                      | `'div'`  | Root element tag.                            |
+| Prop         | Type                          | Default  | Description                                                                                |
+| ------------ | ----------------------------- | -------- | ------------------------------------------------------------------------------------------ |
+| `direction?` | `AppShellDirection \| 'auto'` | `'auto'` | Layout direction; auto infers from children.                                               |
+| `hasSider?`  | `boolean`                     | `—`      | Whether a sider is present; forces horizontal layout to avoid SSR or dynamic-slot flicker. |
+| `tag?`       | `string`                      | `'div'`  | Root element tag.                                                                          |
 
 #### Slots
 

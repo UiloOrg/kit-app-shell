@@ -91,6 +91,14 @@ describe('UAppShell', () => {
     expect(wrapper.find('.u-app-shell').classes()).not.toContain('u-app-shell--vertical');
   });
 
+  it('hasSider 可显式横向排列', () => {
+    const wrapper = mount(UAppShell, {
+      props: { hasSider: true },
+      slots: { default: () => [h(UAppHeader), h(UAppAside), h(UAppMain)] },
+    });
+    expect(wrapper.find('.u-app-shell').classes()).not.toContain('u-app-shell--vertical');
+  });
+
   it('页头与页脚高度、侧栏宽度可配置', () => {
     const header = mount(UAppHeader, { props: { height: '48px' } });
     expect(header.find('.u-app-header').attributes('style')).toContain('height: 48px');

@@ -13,6 +13,11 @@ export interface UAppShellProps {
    */
   direction?: AppShellDirection | 'auto';
   /**
+   * 是否包含侧栏；用于显式横向排列，避免 SSR 或动态插槽下自动判断抖动。
+   * @en Whether a sider is present; forces horizontal layout to avoid SSR or dynamic-slot flicker.
+   */
+  hasSider?: boolean;
+  /**
    * 根元素标签。
    * @default 'div'
    */
@@ -46,6 +51,7 @@ const childName = (node: unknown): string | undefined => {
 const vertical = computed(() => {
   if (props.direction === 'vertical') return true;
   if (props.direction === 'horizontal') return false;
+  if (props.hasSider === true) return false;
   const children = (slots.default?.() ?? []) as unknown[];
   return children.some(
     (node) => childName(node) === 'UAppHeader' || childName(node) === 'UAppFooter',
