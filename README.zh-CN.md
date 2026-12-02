@@ -340,17 +340,17 @@ const manual = ref(false);
 
 #### 属性
 
-| 属性               | 类型                      | 默认值    | 说明                                                                                                                                |
-| ------------------ | ------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `width?`           | `string`                  | `'300px'` | 展开宽度，任意 CSS 长度。                                                                                                           |
-| `collapsedWidth?`  | `string`                  | `'64px'`  | 折叠宽度。                                                                                                                          |
-| `collapsed?`       | `boolean`                 | `false`   | 是否折叠。                                                                                                                          |
-| `collapsible?`     | `boolean`                 | `false`   | 是否显示折叠按钮。                                                                                                                  |
-| `toggleLabel?`     | `string`                  | `—`       | 折叠按钮的可访问名称；为空时不显示按钮。                                                                                            |
-| `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`  | 折叠按钮位置：`edge` 贴侧栏右侧边缘，`header` 顶部区域，`footer` 底部区域，`none` 不自带按钮（由宿主用 `v-model:collapsed` 控制）。 |
-| `collapsedLabel?`  | `string`                  | `—`       | 折叠后显示的文本 icon（如首字或缩写）。                                                                                             |
-| `label?`           | `string`                  | `—`       | 侧栏的可访问名称。                                                                                                                  |
-| `tag?`             | `string`                  | `'aside'` | 根元素标签。                                                                                                                        |
+| 属性               | 类型                      | 默认值                                          | 说明                                                                                                                                |
+| ------------------ | ------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `width?`           | `string`                  | `'var(--uilo-app-aside-width, 300px)'`          | 展开宽度，任意 CSS 长度。                                                                                                           |
+| `collapsedWidth?`  | `string`                  | `'var(--uilo-app-aside-collapsed-width, 64px)'` | 折叠宽度。                                                                                                                          |
+| `collapsed?`       | `boolean`                 | `false`                                         | 是否折叠。                                                                                                                          |
+| `collapsible?`     | `boolean`                 | `false`                                         | 是否显示折叠按钮。                                                                                                                  |
+| `toggleLabel?`     | `string`                  | `''`                                            | 折叠按钮的可访问名称；为空时不显示按钮。                                                                                            |
+| `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`                                        | 折叠按钮位置：`edge` 贴侧栏右侧边缘，`header` 顶部区域，`footer` 底部区域，`none` 不自带按钮（由宿主用 `v-model:collapsed` 控制）。 |
+| `collapsedLabel?`  | `string`                  | `''`                                            | 折叠后显示的文本 icon（如首字或缩写）。                                                                                             |
+| `label?`           | `string`                  | `''`                                            | 侧栏的可访问名称。                                                                                                                  |
+| `tag?`             | `string`                  | `'aside'`                                       | 根元素标签。                                                                                                                        |
 
 #### 事件
 
@@ -372,10 +372,10 @@ const manual = ref(false);
 
 #### 属性
 
-| 属性      | 类型     | 默认值     | 说明                  |
-| --------- | -------- | ---------- | --------------------- |
-| `height?` | `string` | `'60px'`   | 高度，任意 CSS 长度。 |
-| `tag?`    | `string` | `'footer'` | 根元素标签。          |
+| 属性      | 类型     | 默认值                                  | 说明                  |
+| --------- | -------- | --------------------------------------- | --------------------- |
+| `height?` | `string` | `'var(--uilo-app-footer-height, 60px)'` | 高度，任意 CSS 长度。 |
+| `tag?`    | `string` | `'footer'`                              | 根元素标签。          |
 
 #### 插槽
 
@@ -387,10 +387,10 @@ const manual = ref(false);
 
 #### 属性
 
-| 属性      | 类型     | 默认值     | 说明                  |
-| --------- | -------- | ---------- | --------------------- |
-| `height?` | `string` | `'60px'`   | 高度，任意 CSS 长度。 |
-| `tag?`    | `string` | `'header'` | 根元素标签。          |
+| 属性      | 类型     | 默认值                                  | 说明                  |
+| --------- | -------- | --------------------------------------- | --------------------- |
+| `height?` | `string` | `'var(--uilo-app-header-height, 60px)'` | 高度，任意 CSS 长度。 |
+| `tag?`    | `string` | `'header'`                              | 根元素标签。          |
 
 #### 插槽
 

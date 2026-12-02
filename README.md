@@ -340,17 +340,17 @@ const manual = ref(false);
 
 #### Props
 
-| Prop               | Type                      | Default   | Description                                            |
-| ------------------ | ------------------------- | --------- | ------------------------------------------------------ |
-| `width?`           | `string`                  | `'300px'` | Width as any CSS length.                               |
-| `collapsedWidth?`  | `string`                  | `'64px'`  | Width when collapsed.                                  |
-| `collapsed?`       | `boolean`                 | `false`   | Whether the aside is collapsed.                        |
-| `collapsible?`     | `boolean`                 | `false`   | Whether the aside can collapse.                        |
-| `toggleLabel?`     | `string`                  | `—`       | Accessible name for the toggle button.                 |
-| `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`  | Toggle button placement: edge, header, footer or none. |
-| `collapsedLabel?`  | `string`                  | `—`       | Text glyph shown when collapsed.                       |
-| `label?`           | `string`                  | `—`       | Accessible name for the aside.                         |
-| `tag?`             | `string`                  | `'aside'` | Root element tag.                                      |
+| Prop               | Type                      | Default                                         | Description                                            |
+| ------------------ | ------------------------- | ----------------------------------------------- | ------------------------------------------------------ |
+| `width?`           | `string`                  | `'var(--uilo-app-aside-width, 300px)'`          | Width as any CSS length.                               |
+| `collapsedWidth?`  | `string`                  | `'var(--uilo-app-aside-collapsed-width, 64px)'` | Width when collapsed.                                  |
+| `collapsed?`       | `boolean`                 | `false`                                         | Whether the aside is collapsed.                        |
+| `collapsible?`     | `boolean`                 | `false`                                         | Whether the aside can collapse.                        |
+| `toggleLabel?`     | `string`                  | `''`                                            | Accessible name for the toggle button.                 |
+| `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`                                        | Toggle button placement: edge, header, footer or none. |
+| `collapsedLabel?`  | `string`                  | `''`                                            | Text glyph shown when collapsed.                       |
+| `label?`           | `string`                  | `''`                                            | Accessible name for the aside.                         |
+| `tag?`             | `string`                  | `'aside'`                                       | Root element tag.                                      |
 
 #### Events
 
@@ -372,10 +372,10 @@ const manual = ref(false);
 
 #### Props
 
-| Prop      | Type     | Default    | Description               |
-| --------- | -------- | ---------- | ------------------------- |
-| `height?` | `string` | `'60px'`   | Height as any CSS length. |
-| `tag?`    | `string` | `'footer'` | Root element tag.         |
+| Prop      | Type     | Default                                 | Description               |
+| --------- | -------- | --------------------------------------- | ------------------------- |
+| `height?` | `string` | `'var(--uilo-app-footer-height, 60px)'` | Height as any CSS length. |
+| `tag?`    | `string` | `'footer'`                              | Root element tag.         |
 
 #### Slots
 
@@ -387,10 +387,10 @@ const manual = ref(false);
 
 #### Props
 
-| Prop      | Type     | Default    | Description               |
-| --------- | -------- | ---------- | ------------------------- |
-| `height?` | `string` | `'60px'`   | Height as any CSS length. |
-| `tag?`    | `string` | `'header'` | Root element tag.         |
+| Prop      | Type     | Default                                 | Description               |
+| --------- | -------- | --------------------------------------- | ------------------------- |
+| `height?` | `string` | `'var(--uilo-app-header-height, 60px)'` | Height as any CSS length. |
+| `tag?`    | `string` | `'header'`                              | Root element tag.         |
 
 #### Slots
 

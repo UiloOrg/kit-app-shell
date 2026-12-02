@@ -10,11 +10,14 @@ export interface UAppMainProps {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
+
 import type { Slots } from './UAppShell.vue';
 
-withDefaults(defineProps<UAppMainProps>(), {
+const rawProps = withDefaults(defineProps<UAppMainProps>(), {
   tag: 'main',
 });
+const props = useComponentProps('UAppMain', rawProps);
 
 defineOptions({ name: 'UAppMain' });
 
@@ -22,7 +25,7 @@ defineSlots<Slots>();
 </script>
 
 <template>
-  <component :is="tag" class="u-app-main">
+  <component :is="props.tag" class="u-app-main">
     <slot />
   </component>
 </template>

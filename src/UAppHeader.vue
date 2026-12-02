@@ -15,12 +15,15 @@ export interface UAppHeaderProps {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
+
 import type { Slots } from './UAppShell.vue';
 
-withDefaults(defineProps<UAppHeaderProps>(), {
+const rawProps = withDefaults(defineProps<UAppHeaderProps>(), {
   height: 'var(--uilo-app-header-height, 60px)',
   tag: 'header',
 });
+const props = useComponentProps('UAppHeader', rawProps);
 
 defineOptions({ name: 'UAppHeader' });
 
@@ -28,7 +31,7 @@ defineSlots<Slots>();
 </script>
 
 <template>
-  <component :is="tag" class="u-app-header" :style="{ height }">
+  <component :is="props.tag" class="u-app-header" :style="{ height: props.height }">
     <slot />
   </component>
 </template>

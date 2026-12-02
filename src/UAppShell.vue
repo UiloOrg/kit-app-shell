@@ -32,12 +32,14 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed } from 'vue';
 
-const props = withDefaults(defineProps<UAppShellProps>(), {
+const rawProps = withDefaults(defineProps<UAppShellProps>(), {
   direction: 'auto',
   tag: 'div',
 });
+const props = useComponentProps('UAppShell', rawProps);
 
 defineOptions({ name: 'UAppShell' });
 

@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UAppShell } from './UAppShell.vue';
 export { default as UAppHeader } from './UAppHeader.vue';
 export { default as UAppAside } from './UAppAside.vue';

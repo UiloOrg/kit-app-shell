@@ -15,12 +15,15 @@ export interface UAppFooterProps {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
+
 import type { Slots } from './UAppShell.vue';
 
-withDefaults(defineProps<UAppFooterProps>(), {
+const rawProps = withDefaults(defineProps<UAppFooterProps>(), {
   height: 'var(--uilo-app-footer-height, 60px)',
   tag: 'footer',
 });
+const props = useComponentProps('UAppFooter', rawProps);
 
 defineOptions({ name: 'UAppFooter' });
 
@@ -28,7 +31,7 @@ defineSlots<Slots>();
 </script>
 
 <template>
-  <component :is="tag" class="u-app-footer" :style="{ height }">
+  <component :is="props.tag" class="u-app-footer" :style="{ height: props.height }">
     <slot />
   </component>
 </template>

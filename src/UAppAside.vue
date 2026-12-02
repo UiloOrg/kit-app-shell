@@ -71,9 +71,10 @@ export interface UAppAsideSlots {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed, useSlots } from 'vue';
 
-const props = withDefaults(defineProps<UAppAsideProps>(), {
+const rawProps = withDefaults(defineProps<UAppAsideProps>(), {
   width: 'var(--uilo-app-aside-width, 300px)',
   collapsedWidth: 'var(--uilo-app-aside-collapsed-width, 64px)',
   collapsed: false,
@@ -85,6 +86,7 @@ const props = withDefaults(defineProps<UAppAsideProps>(), {
   tag: 'aside',
 });
 const emit = defineEmits<UAppAsideEmits>();
+const props = useComponentProps('UAppAside', rawProps);
 defineSlots<UAppAsideSlots>();
 const slots = useSlots();
 
