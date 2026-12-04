@@ -213,6 +213,7 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 ```vue
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
 import { UAppAside } from '@uilo/kit-app-shell';
@@ -276,9 +277,9 @@ const manual = ref(false);
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">No built-in toggle</h3>
-      <button type="button" class="placements__control" @click="manual = !manual">
+      <UButton variant="secondary" size="sm" @click="manual = !manual">
         {{ manual ? 'Expand aside' : 'Collapse aside' }}
-      </button>
+      </UButton>
       <UAppAside
         v-model:collapsed="manual"
         class="placements__aside"
@@ -319,17 +320,6 @@ const manual = ref(false);
   border: 1px solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-md);
   color: var(--uilo-color-text-secondary);
-}
-
-.placements__control {
-  justify-self: start;
-  padding: var(--uilo-space-1) var(--uilo-space-3);
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-md);
-  background: var(--uilo-color-bg-surface);
-  color: var(--uilo-color-text-secondary);
-  cursor: pointer;
-  font-size: var(--uilo-font-size-12);
 }
 </style>
 ```
