@@ -20,7 +20,7 @@ import { useComponentProps } from '@uilo/kit-config';
 import type { Slots } from './UAppShell.vue';
 
 const rawProps = withDefaults(defineProps<UAppHeaderProps>(), {
-  height: 'var(--uilo-app-header-height, 60px)',
+  height: 'var(--uilo-app-header-height)',
   tag: 'header',
 });
 const props = useComponentProps('UAppHeader', rawProps);

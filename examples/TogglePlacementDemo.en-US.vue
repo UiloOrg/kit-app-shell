@@ -17,7 +17,7 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="edge"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         collapsible
         tag="nav"
         label="Edge toggle aside"
@@ -32,9 +32,9 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="header"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         collapsible
-        collapsed-width="56px"
+        collapsed-width="min(56px, 20%)"
         collapsed-label="S"
         label="Header toggle aside"
         toggle-label="Collapse aside"
@@ -50,7 +50,7 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="footer"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         collapsible
         label="Footer toggle aside"
         toggle-label="Collapse aside"
@@ -69,7 +69,7 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="manual"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         label="Host-controlled aside"
         toggle-placement="none"
       >
@@ -102,8 +102,8 @@ const manual = ref(false);
 }
 
 .placements__aside {
-  height: 140px;
-  border: 1px solid var(--uilo-color-border-subtle);
+  height: calc(140 * var(--uilo-unit));
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-md);
   color: var(--uilo-color-text-secondary);
 }

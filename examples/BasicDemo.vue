@@ -6,7 +6,7 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
   <UAppShell class="shell">
     <UAppHeader class="shell__header">页头</UAppHeader>
     <UAppShell>
-      <UAppAside class="shell__aside" width="160px">侧栏</UAppAside>
+      <UAppAside class="shell__aside" width="min(160px, 45%)">侧栏</UAppAside>
       <UAppMain class="shell__main">主内容</UAppMain>
     </UAppShell>
     <UAppFooter class="shell__footer">页脚</UAppFooter>
@@ -15,9 +15,9 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 <style scoped>
 .shell {
-  height: 280px;
+  height: var(--uilo-size-280);
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 

@@ -20,7 +20,7 @@ import { useComponentProps } from '@uilo/kit-config';
 import type { Slots } from './UAppShell.vue';
 
 const rawProps = withDefaults(defineProps<UAppFooterProps>(), {
-  height: 'var(--uilo-app-footer-height, 60px)',
+  height: 'var(--uilo-app-footer-height)',
   tag: 'footer',
 });
 const props = useComponentProps('UAppFooter', rawProps);

@@ -36,7 +36,7 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
   <UAppShell class="shell">
     <UAppHeader class="shell__header">Header</UAppHeader>
     <UAppShell>
-      <UAppAside class="shell__aside" width="160px">Aside</UAppAside>
+      <UAppAside class="shell__aside" width="min(160px, 45%)">Aside</UAppAside>
       <UAppMain class="shell__main">Main</UAppMain>
     </UAppShell>
     <UAppFooter class="shell__footer">Footer</UAppFooter>
@@ -159,7 +159,7 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
       <UAppAside
         v-model:collapsed="collapsed"
         class="shell__aside"
-        width="180px"
+        width="min(180px, 45%)"
         collapsible
         toggle-placement="edge"
         label="Sidebar"
@@ -231,7 +231,7 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="edge"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         collapsible
         tag="nav"
         label="Edge toggle aside"
@@ -246,9 +246,9 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="header"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         collapsible
-        collapsed-width="56px"
+        collapsed-width="min(56px, 20%)"
         collapsed-label="S"
         label="Header toggle aside"
         toggle-label="Collapse aside"
@@ -264,7 +264,7 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="footer"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         collapsible
         label="Footer toggle aside"
         toggle-label="Collapse aside"
@@ -283,7 +283,7 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="manual"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         label="Host-controlled aside"
         toggle-placement="none"
       >
@@ -330,17 +330,17 @@ const manual = ref(false);
 
 #### Props
 
-| Prop               | Type                      | Default                                         | Description                                            |
-| ------------------ | ------------------------- | ----------------------------------------------- | ------------------------------------------------------ |
-| `width?`           | `string`                  | `'var(--uilo-app-aside-width, 300px)'`          | Width as any CSS length.                               |
-| `collapsedWidth?`  | `string`                  | `'var(--uilo-app-aside-collapsed-width, 64px)'` | Width when collapsed.                                  |
-| `collapsed?`       | `boolean`                 | `false`                                         | Whether the aside is collapsed.                        |
-| `collapsible?`     | `boolean`                 | `false`                                         | Whether the aside can collapse.                        |
-| `toggleLabel?`     | `string`                  | `''`                                            | Accessible name for the toggle button.                 |
-| `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`                                        | Toggle button placement: edge, header, footer or none. |
-| `collapsedLabel?`  | `string`                  | `''`                                            | Text glyph shown when collapsed.                       |
-| `label?`           | `string`                  | `''`                                            | Accessible name for the aside.                         |
-| `tag?`             | `string`                  | `'aside'`                                       | Root element tag.                                      |
+| Prop               | Type                      | Default                                   | Description                                            |
+| ------------------ | ------------------------- | ----------------------------------------- | ------------------------------------------------------ |
+| `width?`           | `string`                  | `'var(--uilo-app-aside-width)'`           | Width as any CSS length.                               |
+| `collapsedWidth?`  | `string`                  | `'var(--uilo-app-aside-collapsed-width)'` | Width when collapsed.                                  |
+| `collapsed?`       | `boolean`                 | `false`                                   | Whether the aside is collapsed.                        |
+| `collapsible?`     | `boolean`                 | `false`                                   | Whether the aside can collapse.                        |
+| `toggleLabel?`     | `string`                  | `''`                                      | Accessible name for the toggle button.                 |
+| `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`                                  | Toggle button placement: edge, header, footer or none. |
+| `collapsedLabel?`  | `string`                  | `''`                                      | Text glyph shown when collapsed.                       |
+| `label?`           | `string`                  | `''`                                      | Accessible name for the aside.                         |
+| `tag?`             | `string`                  | `'aside'`                                 | Root element tag.                                      |
 
 #### Events
 
@@ -362,10 +362,10 @@ const manual = ref(false);
 
 #### Props
 
-| Prop      | Type     | Default                                 | Description               |
-| --------- | -------- | --------------------------------------- | ------------------------- |
-| `height?` | `string` | `'var(--uilo-app-footer-height, 60px)'` | Height as any CSS length. |
-| `tag?`    | `string` | `'footer'`                              | Root element tag.         |
+| Prop      | Type     | Default                           | Description               |
+| --------- | -------- | --------------------------------- | ------------------------- |
+| `height?` | `string` | `'var(--uilo-app-footer-height)'` | Height as any CSS length. |
+| `tag?`    | `string` | `'footer'`                        | Root element tag.         |
 
 #### Slots
 
@@ -377,10 +377,10 @@ const manual = ref(false);
 
 #### Props
 
-| Prop      | Type     | Default                                 | Description               |
-| --------- | -------- | --------------------------------------- | ------------------------- |
-| `height?` | `string` | `'var(--uilo-app-header-height, 60px)'` | Height as any CSS length. |
-| `tag?`    | `string` | `'header'`                              | Root element tag.         |
+| Prop      | Type     | Default                           | Description               |
+| --------- | -------- | --------------------------------- | ------------------------- |
+| `height?` | `string` | `'var(--uilo-app-header-height)'` | Height as any CSS length. |
+| `tag?`    | `string` | `'header'`                        | Root element tag.         |
 
 #### Slots
 

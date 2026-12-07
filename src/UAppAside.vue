@@ -75,8 +75,8 @@ import { useComponentProps } from '@uilo/kit-config';
 import { computed, useSlots } from 'vue';
 
 const rawProps = withDefaults(defineProps<UAppAsideProps>(), {
-  width: 'var(--uilo-app-aside-width, 300px)',
-  collapsedWidth: 'var(--uilo-app-aside-collapsed-width, 64px)',
+  width: 'var(--uilo-app-aside-width)',
+  collapsedWidth: 'var(--uilo-app-aside-collapsed-width)',
   collapsed: false,
   collapsible: false,
   toggleLabel: '',
@@ -152,7 +152,7 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
   flex-direction: column;
   flex-shrink: 0;
   box-sizing: border-box;
-  border-right: 1px solid var(--uilo-color-border-default);
+  border-right: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   background: var(--uilo-color-bg-surface);
   transition: width var(--uilo-duration-fast) var(--uilo-ease-out);
 }
@@ -207,7 +207,7 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
   justify-content: center;
   width: var(--uilo-space-6);
   height: var(--uilo-space-6);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-full);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-secondary);

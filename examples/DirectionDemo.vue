@@ -40,9 +40,9 @@ import { UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
 }
 
 .direction-demo__shell {
-  height: 180px;
+  height: calc(180 * var(--uilo-unit));
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 

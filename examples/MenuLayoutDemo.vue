@@ -21,7 +21,7 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
       <UAppAside
         v-model:collapsed="collapsed"
         class="shell__aside"
-        width="180px"
+        width="min(180px, 45%)"
         collapsible
         toggle-placement="edge"
         label="侧栏"
@@ -38,8 +38,8 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 <style scoped>
 .shell {
-  height: 340px;
-  border: 1px solid var(--uilo-color-border-subtle);
+  height: calc(340 * var(--uilo-unit));
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 

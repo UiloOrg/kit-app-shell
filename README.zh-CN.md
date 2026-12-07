@@ -36,7 +36,7 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
   <UAppShell class="shell">
     <UAppHeader class="shell__header">页头</UAppHeader>
     <UAppShell>
-      <UAppAside class="shell__aside" width="160px">侧栏</UAppAside>
+      <UAppAside class="shell__aside" width="min(160px, 45%)">侧栏</UAppAside>
       <UAppMain class="shell__main">主内容</UAppMain>
     </UAppShell>
     <UAppFooter class="shell__footer">页脚</UAppFooter>
@@ -159,7 +159,7 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
       <UAppAside
         v-model:collapsed="collapsed"
         class="shell__aside"
-        width="180px"
+        width="min(180px, 45%)"
         collapsible
         toggle-placement="edge"
         label="侧栏"
@@ -231,7 +231,7 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="edge"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         collapsible
         tag="nav"
         label="贴边按钮侧栏"
@@ -246,9 +246,9 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="header"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         collapsible
-        collapsed-width="56px"
+        collapsed-width="min(56px, 20%)"
         collapsed-label="侧"
         label="顶部按钮侧栏"
         toggle-label="折叠侧栏"
@@ -264,7 +264,7 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="footer"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         collapsible
         label="底部按钮侧栏"
         toggle-label="折叠侧栏"
@@ -283,7 +283,7 @@ const manual = ref(false);
       <UAppAside
         v-model:collapsed="manual"
         class="placements__aside"
-        width="160px"
+        width="min(160px, 45%)"
         label="宿主控制侧栏"
         toggle-placement="none"
       >
@@ -330,17 +330,17 @@ const manual = ref(false);
 
 #### 属性
 
-| 属性               | 类型                      | 默认值                                          | 说明                                                                                                                                |
-| ------------------ | ------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `width?`           | `string`                  | `'var(--uilo-app-aside-width, 300px)'`          | 展开宽度，任意 CSS 长度。                                                                                                           |
-| `collapsedWidth?`  | `string`                  | `'var(--uilo-app-aside-collapsed-width, 64px)'` | 折叠宽度。                                                                                                                          |
-| `collapsed?`       | `boolean`                 | `false`                                         | 是否折叠。                                                                                                                          |
-| `collapsible?`     | `boolean`                 | `false`                                         | 是否显示折叠按钮。                                                                                                                  |
-| `toggleLabel?`     | `string`                  | `''`                                            | 折叠按钮的可访问名称；为空时不显示按钮。                                                                                            |
-| `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`                                        | 折叠按钮位置：`edge` 贴侧栏右侧边缘，`header` 顶部区域，`footer` 底部区域，`none` 不自带按钮（由宿主用 `v-model:collapsed` 控制）。 |
-| `collapsedLabel?`  | `string`                  | `''`                                            | 折叠后显示的文本 icon（如首字或缩写）。                                                                                             |
-| `label?`           | `string`                  | `''`                                            | 侧栏的可访问名称。                                                                                                                  |
-| `tag?`             | `string`                  | `'aside'`                                       | 根元素标签。                                                                                                                        |
+| 属性               | 类型                      | 默认值                                    | 说明                                                                                                                                |
+| ------------------ | ------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `width?`           | `string`                  | `'var(--uilo-app-aside-width)'`           | 展开宽度，任意 CSS 长度。                                                                                                           |
+| `collapsedWidth?`  | `string`                  | `'var(--uilo-app-aside-collapsed-width)'` | 折叠宽度。                                                                                                                          |
+| `collapsed?`       | `boolean`                 | `false`                                   | 是否折叠。                                                                                                                          |
+| `collapsible?`     | `boolean`                 | `false`                                   | 是否显示折叠按钮。                                                                                                                  |
+| `toggleLabel?`     | `string`                  | `''`                                      | 折叠按钮的可访问名称；为空时不显示按钮。                                                                                            |
+| `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`                                  | 折叠按钮位置：`edge` 贴侧栏右侧边缘，`header` 顶部区域，`footer` 底部区域，`none` 不自带按钮（由宿主用 `v-model:collapsed` 控制）。 |
+| `collapsedLabel?`  | `string`                  | `''`                                      | 折叠后显示的文本 icon（如首字或缩写）。                                                                                             |
+| `label?`           | `string`                  | `''`                                      | 侧栏的可访问名称。                                                                                                                  |
+| `tag?`             | `string`                  | `'aside'`                                 | 根元素标签。                                                                                                                        |
 
 #### 事件
 
@@ -362,10 +362,10 @@ const manual = ref(false);
 
 #### 属性
 
-| 属性      | 类型     | 默认值                                  | 说明                  |
-| --------- | -------- | --------------------------------------- | --------------------- |
-| `height?` | `string` | `'var(--uilo-app-footer-height, 60px)'` | 高度，任意 CSS 长度。 |
-| `tag?`    | `string` | `'footer'`                              | 根元素标签。          |
+| 属性      | 类型     | 默认值                            | 说明                  |
+| --------- | -------- | --------------------------------- | --------------------- |
+| `height?` | `string` | `'var(--uilo-app-footer-height)'` | 高度，任意 CSS 长度。 |
+| `tag?`    | `string` | `'footer'`                        | 根元素标签。          |
 
 #### 插槽
 
@@ -377,10 +377,10 @@ const manual = ref(false);
 
 #### 属性
 
-| 属性      | 类型     | 默认值                                  | 说明                  |
-| --------- | -------- | --------------------------------------- | --------------------- |
-| `height?` | `string` | `'var(--uilo-app-header-height, 60px)'` | 高度，任意 CSS 长度。 |
-| `tag?`    | `string` | `'header'`                              | 根元素标签。          |
+| 属性      | 类型     | 默认值                            | 说明                  |
+| --------- | -------- | --------------------------------- | --------------------- |
+| `height?` | `string` | `'var(--uilo-app-header-height)'` | 高度，任意 CSS 长度。 |
+| `tag?`    | `string` | `'header'`                        | 根元素标签。          |
 
 #### 插槽
 
