@@ -19,8 +19,8 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 .gallery-demo {
   box-sizing: border-box;
   display: flex;
-  width: 180px;
-  height: 120px;
+  width: calc(180 * var(--uilo-unit));
+  height: var(--uilo-size-120);
   padding: var(--uilo-space-2);
   border-radius: var(--uilo-radius-lg);
   background: var(--uilo-color-bg-surface);
