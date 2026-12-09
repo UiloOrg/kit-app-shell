@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UAppShell App shell
 
 English | [简体中文](https://github.com/UiloOrg/kit-app-shell/blob/main/README.zh-CN.md)
@@ -45,9 +52,9 @@ import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '@uilo/ki
 
 <style scoped>
 .shell {
-  height: 280px;
+  height: var(--uilo-size-280);
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 
@@ -113,9 +120,9 @@ import { UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
 }
 
 .direction-demo__shell {
-  height: 180px;
+  height: calc(180 * var(--uilo-unit));
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 
@@ -176,8 +183,8 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 <style scoped>
 .shell {
-  height: 340px;
-  border: 1px solid var(--uilo-color-border-subtle);
+  height: calc(340 * var(--uilo-unit));
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 
@@ -316,8 +323,8 @@ const manual = ref(false);
 }
 
 .placements__aside {
-  height: 140px;
-  border: 1px solid var(--uilo-color-border-subtle);
+  height: calc(140 * var(--uilo-unit));
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-md);
   color: var(--uilo-color-text-secondary);
 }
@@ -340,6 +347,7 @@ const manual = ref(false);
 | `togglePlacement?` | `AppAsideTogglePlacement` | `'edge'`                                  | Toggle button placement: edge, header, footer or none. |
 | `collapsedLabel?`  | `string`                  | `''`                                      | Text glyph shown when collapsed.                       |
 | `label?`           | `string`                  | `''`                                      | Accessible name for the aside.                         |
+| `mobileMode?`      | `'inline' \| 'overlay'`   | `'inline'`                                | —                                                      |
 | `tag?`             | `string`                  | `'aside'`                                 | Root element tag.                                      |
 
 #### Events

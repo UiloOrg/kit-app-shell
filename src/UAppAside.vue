@@ -43,6 +43,11 @@ export interface UAppAsideProps {
   /** 侧栏的可访问名称。 */
   label?: string;
   /**
+   * 紧凑触屏下的呈现方式：inline 保持流内，overlay 改为覆盖层（配合外部 v-model:collapsed 控制开关）。
+   * @default 'inline'
+   */
+  mobileMode?: 'inline' | 'overlay';
+  /**
    * 根元素标签。
    * @default 'aside'
    */
@@ -71,7 +76,7 @@ export interface UAppAsideSlots {
 </script>
 
 <script setup lang="ts">
-import { useComponentProps } from '@uilo/kit-config';
+import { useComponentProps, useInputMode } from '@uilo/kit-config';
 import { computed, useSlots } from 'vue';
 
 const rawProps = withDefaults(defineProps<UAppAsideProps>(), {
@@ -83,6 +88,7 @@ const rawProps = withDefaults(defineProps<UAppAsideProps>(), {
   togglePlacement: 'edge',
   collapsedLabel: '',
   label: '',
+  mobileMode: 'inline',
   tag: 'aside',
 });
 const emit = defineEmits<UAppAsideEmits>();
@@ -92,7 +98,17 @@ const slots = useSlots();
 
 defineOptions({ name: 'UAppAside' });
 
-const style = computed(() => ({ width: props.collapsed ? props.collapsedWidth : props.width }));
+const inputMode = useInputMode();
+const isOverlay = computed(() => props.mobileMode === 'overlay' && inputMode.value.compactTouch);
+const style = computed(() => {
+  if (isOverlay.value) {
+    return {
+      width: props.width,
+      left: props.collapsed ? `calc(-1 * ${props.width})` : '0',
+    };
+  }
+  return { width: props.collapsed ? props.collapsedWidth : props.width };
+});
 
 const showHeader = computed(
   () =>
@@ -113,10 +129,19 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
   <component
     :is="tag"
     class="u-app-aside"
-    :class="[`u-app-aside--toggle-${togglePlacement}`, { 'is-collapsed': collapsed }]"
+    :class="[
+      `u-app-aside--toggle-${togglePlacement}`,
+      { 'is-collapsed': collapsed, 'is-overlay': isOverlay },
+    ]"
     :style="style"
     v-bind="label ? { 'aria-label': label } : {}"
   >
+    <div
+      v-if="isOverlay && !collapsed"
+      class="u-app-aside__backdrop"
+      aria-hidden="true"
+      @click="toggle"
+    />
     <div v-if="showHeader" class="u-app-aside__header">
       <div v-show="!collapsed" class="u-app-aside__slot"><slot name="header" /></div>
     </div>
@@ -146,6 +171,23 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
 </template>
 
 <style scoped>
+.u-app-aside.is-overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: var(--uilo-z-modal);
+  max-width: 85vw;
+  box-shadow: var(--uilo-shadow-lg);
+  transition: left var(--uilo-duration-normal) var(--uilo-ease-out);
+}
+
+.u-app-aside__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--uilo-color-bg-overlay);
+}
+
 .u-app-aside {
   position: relative;
   display: flex;
@@ -189,6 +231,8 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
   flex: 1;
   overflow: auto;
   padding: var(--uilo-space-2);
+  padding-top: max(var(--uilo-space-2), var(--uilo-safe-area-top));
+  padding-bottom: max(var(--uilo-space-2), var(--uilo-safe-area-bottom));
 }
 
 .u-app-aside__glyph {
@@ -205,8 +249,8 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--uilo-space-6);
-  height: var(--uilo-space-6);
+  width: max(var(--uilo-space-6), var(--uilo-control-height-touch-min));
+  height: max(var(--uilo-space-6), var(--uilo-control-height-touch-min));
   border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-full);
   background: var(--uilo-color-bg-surface);
@@ -248,10 +292,5 @@ const toggle = (): void => emit('update:collapsed', !props.collapsed);
   bottom: var(--uilo-space-3);
   left: 50%;
   transform: translateX(-50%);
-}
-
-.u-app-aside__toggle:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 </style>

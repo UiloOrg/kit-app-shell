@@ -101,10 +101,10 @@ describe('UAppShell', () => {
 
   it('页头与页脚高度、侧栏宽度可配置', () => {
     const header = mount(UAppHeader, { props: { height: '48px' } });
-    expect(header.find('.u-app-header').attributes('style')).toContain('height: 48px');
+    expect(header.find('.u-app-header').attributes('style')).toMatch(/height: (?:calc\()?48px/);
 
     const footer = mount(UAppFooter, { props: { height: '32px' } });
-    expect(footer.find('.u-app-footer').attributes('style')).toContain('height: 32px');
+    expect(footer.find('.u-app-footer').attributes('style')).toMatch(/height: (?:calc\()?32px/);
 
     const aside = mount(UAppAside, { props: { width: '220px' } });
     expect(aside.find('.u-app-aside').attributes('style')).toContain('width: 220px');
