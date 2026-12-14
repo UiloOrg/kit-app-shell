@@ -16,7 +16,7 @@
 - 分类：布局
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-app-shell](https://github.com/UiloOrg/kit-app-shell)
-- 文档：[uilo.dev/zh-CN/components/app-shell](https://uilo.dev/zh-CN/components/app-shell)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/app-shell](https://uiloorg.github.io/kit/zh-CN/components/app-shell)
 
 ## 安装
 

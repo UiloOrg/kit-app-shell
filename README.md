@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-app-shell/blob/main/READ
 
 Page-level skeleton composed of header, aside, main and footer; stacks vertically when a header or footer is present, otherwise lays out horizontally.
 
-- Category：Layout
-- Since：0.1.0
-- Repository：[UiloOrg/kit-app-shell](https://github.com/UiloOrg/kit-app-shell)
-- Documentation：[uilo.dev/components/app-shell](https://uilo.dev/components/app-shell)
+- Category: Layout
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-app-shell](https://github.com/UiloOrg/kit-app-shell)
+- Documentation: [uiloorg.github.io/kit/components/app-shell](https://uiloorg.github.io/kit/components/app-shell)
 
 ## Install
 
