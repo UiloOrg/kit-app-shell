@@ -39,3 +39,20 @@ test('移动端 · 组件专项行为', async ({ page }, testInfo) => {
   await checkSpecial(expect, page, 'app-shell');
   await captureFor(page, testInfo, '.u-app-shell', '03-special');
 });
+
+test('移动端 · 侧栏 overlay 模式与折叠位移', async ({ page }, testInfo) => {
+  await openMobilePage(expect, page);
+  await page.goto('/?demo=overlay');
+  const aside = page.locator('#overlay-aside');
+  await expect(aside).toBeVisible();
+  await expect
+    .poll(() => aside.evaluate((element) => getComputedStyle(element).width))
+    .toBe('240px');
+  await expect.poll(() => aside.evaluate((element) => getComputedStyle(element).left)).toBe('0px');
+  await aside.locator('.u-app-aside__toggle').click();
+  await expect(aside).toHaveClass(/is-collapsed/);
+  await expect
+    .poll(() => aside.evaluate((element) => getComputedStyle(element).left))
+    .toBe('-240px');
+  await captureFor(page, testInfo, '#overlay-shell', '04-overlay');
+});
