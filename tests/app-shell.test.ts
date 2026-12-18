@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { h } from 'vue';
 
 import { UAppAside, UAppFooter, UAppHeader, UAppMain, UAppShell } from '../src';
@@ -65,6 +65,43 @@ describe('UAppAside', () => {
     expect(wrapper.find('.u-app-aside__toggle').text()).toBe('收起');
     await wrapper.setProps({ collapsed: true });
     expect(wrapper.find('.u-app-aside__toggle').text()).toBe('展开');
+  });
+
+  it('compactTouch 下 overlay 模式以 left 与遮罩切换', async () => {
+    const media = vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query) =>
+        ({
+          matches: query === '(max-width: 767px)',
+          media: query,
+          onchange: null,
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+          addListener: vi.fn(),
+          removeListener: vi.fn(),
+          dispatchEvent: vi.fn(),
+        }) as unknown as MediaQueryList,
+    );
+    document.documentElement.setAttribute('data-uilo-touch', '');
+    try {
+      const wrapper = mount(UAppAside, {
+        props: { mobileMode: 'overlay', width: '280px' },
+      });
+      expect(wrapper.classes()).toContain('is-overlay');
+      const root = wrapper.element as HTMLElement;
+      expect(root.style.width).toBe('280px');
+      expect(root.style.left).toMatch(/^0(?:px)?$/);
+      expect(wrapper.find('.u-app-aside__backdrop').exists()).toBe(true);
+      await wrapper.find('.u-app-aside__backdrop').trigger('click');
+      expect(wrapper.emitted('update:collapsed')).toEqual([[true]]);
+      await wrapper.setProps({ collapsed: true });
+      expect(root.style.left).toContain('280px');
+      expect(root.style.left).not.toBe('0px');
+      expect(wrapper.find('.u-app-aside__backdrop').exists()).toBe(false);
+      wrapper.unmount();
+    } finally {
+      document.documentElement.removeAttribute('data-uilo-touch');
+      media.mockRestore();
+    }
   });
 });
 
