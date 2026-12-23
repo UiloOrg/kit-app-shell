@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-app-shell/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Page-level skeleton composed of header, aside, main and footer; stacks vertically when a header or footer is present, otherwise lays out horizontally.
 
 - Category: Layout
