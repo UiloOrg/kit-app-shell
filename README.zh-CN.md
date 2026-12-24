@@ -12,7 +12,6 @@
 页面级骨架布局：由页头、侧栏、主内容与页脚组合；含页头或页脚时自动纵向排列，其余情况横向排列。
 
 - 分类：布局
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-app-shell](https://github.com/UiloOrg/kit-app-shell)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/app-shell](https://uiloorg.github.io/kit/zh-CN/components/app-shell)
 

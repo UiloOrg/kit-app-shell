@@ -11,7 +11,6 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/app-shell',
       category: { 'zh-CN': '布局', 'en-US': 'Layout' },
-      since: '0.1.0',
       examplesOrder: ['BasicDemo', 'DirectionDemo', 'MenuLayoutDemo', 'TogglePlacementDemo'],
       flushExamples: true,
       readmeBanner: {
