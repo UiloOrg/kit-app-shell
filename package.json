@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-app-shell",
   "version": "1.0.0",
-  "description": "Uilo base-vue 应用骨架布局组件",
+  "description": "UAppShell application shell layout component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
