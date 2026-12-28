@@ -1,4 +1,6 @@
-## 0.2.0 (2026-12-09)
+## [1.0.1](https://github.com/UiloOrg/kit-app-shell/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+## [1.0.0](https://github.com/UiloOrg/kit-app-shell/compare/2017b2d3d414a737180aceca68a9a3622bf954ed...v1.0.0) (2026-12-25)
 
 ### Features
 
@@ -8,6 +10,8 @@
 * UAppAside 支持折叠与 icon/文本 icon ([4f02eef](https://github.com/UiloOrg/kit-app-shell/commit/4f02eef09f51ab7935de2a1db52b4dad59609c64))
 * 初始化 @uilo/kit-app-shell ([2017b2d](https://github.com/UiloOrg/kit-app-shell/commit/2017b2d3d414a737180aceca68a9a3622bf954ed))
 * 折叠按钮位置可选并新增贴边布局示例 ([8352a37](https://github.com/UiloOrg/kit-app-shell/commit/8352a3755cd6167c6351bc4740647a854a8330fc))
+* 接入 conventional-changelog 双语更新日志 ([930d878](https://github.com/UiloOrg/kit-app-shell/commit/930d8780839d356f25034d36b16d27688b519d00))
+* 适配响应式单位、移动端交互与品牌资源 ([a9e5117](https://github.com/UiloOrg/kit-app-shell/commit/a9e5117dcc29e6f563a98ae8d22560bb0707a8b9))
 
 ### Bug Fixes
 
